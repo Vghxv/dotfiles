@@ -142,6 +142,7 @@ hl.bind(key("G"), hl.dsp.exec_cmd(eww_scripts .. "/bars.sh toggle"))
 hl.bind(key("H"), hl.dsp.exec_cmd(eww_scripts .. "/popup.sh power_menu"))
 hl.bind(key("T"), hl.dsp.exec_cmd(scripts .. "/voyager-theme toggle"))
 hl.bind(key("D"), hl.dsp.exec_cmd("code"))
+hl.bind(key("I"), hl.dsp.exec_cmd(terminal .. " --class org.omarchy.airpods-tui -e airpods-tui"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(key("left"), hl.dsp.focus({ direction = "left" }))
@@ -210,4 +211,13 @@ hl.window_rule({
     name = "fix-xwayland-drags",
     match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
     no_focus = true,
+})
+
+-- AirPods TUI: floating, centered popup
+hl.window_rule({
+    name = "airpods-tui",
+    match = { class = "org.omarchy.airpods-tui" },
+    float = true,
+    center = true,
+    size = { 615, 486 },
 })
