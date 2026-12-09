@@ -1,73 +1,34 @@
-# ── Editors & IDEs ──────────────────────────
-/Code/
-/JetBrains/
-/github-copilot/
-/treesitter.lua
+# Allowlist: ignore everything, then list what gets tracked.
 
-# ── Dev tooling ─────────────────────────────
-/.mono/
-/dlv/
-/gh/
-/go/
-/gopls/
-/nvm/
+/*
 
-# ── Browsers & apps ─────────────────────────
-/BraveSoftware/
-/chromium/
-/discord/
-/KeePass/
-/qBittorrent/
-/rclone/
-/htop/
+# ── Repo ────────────────────────────────────
+!/.gitignore
+!/.editorconfig
+!/stylua.toml
 
-# ── KDE / Qt ────────────────────────────────
-/kde.org/
-/QtProject.conf
-/baloofileinformationrc
-/dolphinrc
-/filetypesrc
-/kdeglobals
-/kiorc
-/kservicemenurc
-/ktrashrc
-/kwalletmanagerrc
-/kwalletrc
-/trashrc
+# ── Claude Code ─────────────────────────────
+!/.claude/
+/.claude/settings.local.json
 
-# ── GTK / XFCE ──────────────────────────────
-/gtk-3.0/
-/Thunar/
-/xfce4/
+# ── Hyprland ────────────────────────────────
+!/hypr/
+/hypr/*
+!/hypr/.luarc.json
+!/hypr/hyprland.lua
+!/hypr/hypridle.conf
+!/hypr/hyprmon.lua
 
-# ── Input methods ───────────────────────────
-/fcitx/
-/fcitx5/
-/ibus/
+# ── Desktop ─────────────────────────────────
+!/kitty/
+!/rofi/
+!/uwsm/
+!/scripts/
 
-# ── Audio ───────────────────────────────────
-/pavucontrol.ini
-/pulse/
+# ── Editor ──────────────────────────────────
+!/nvim/
 
-# ── System, session & XDG ───────────────────
-/autostart/
-/dconf/
-/session/
-/systemd/
-/mimeapps.list
-/user-dirs.dirs
-/user-dirs.locale
-/settings
-/tool_state
-
-# ── Desktop (dunst / eww / waybar / hypr) ─
-/dunst/
-/eww/
-/waybar/
-/hypr/voyager/
-/hypr/hyprlock.conf
-/voyager/
-
-# ── Backups ─────────────────────────────────
+# ── Never track (applies inside tracked dirs) ─
 *.bak
 *.bak/
+*.bak.*
