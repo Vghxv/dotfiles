@@ -2,7 +2,7 @@
 
 My `~/.config` for Arch Linux and Hyprland 0.57 or newer. Hyprland reads `hypr/hyprland.lua`; there is no `hyprland.conf`.
 
-The bar, notifications, lock screen, wallpaper and light/dark switch are not here. They come from [voyager](https://github.com/Vghxv/voyager), which installs them into `~/.config`.
+The bar, notifications, lock screen, wallpaper and light/dark switch are a separate project, [voyager](https://github.com/Vghxv/voyager).
 
 `.gitignore` ignores everything and then lists what is tracked, so a new file has to be added there first.
 
@@ -13,7 +13,7 @@ The bar, notifications, lock screen, wallpaper and light/dark switch are not her
 From the Arch repositories:
 
 ```bash
-sudo pacman -S --needed git git-lfs jq lua \
+sudo pacman -S --needed git jq lua \
   hyprland uwsm hyprlock hypridle hyprpolkitagent hyprshot xdg-desktop-portal-hyprland \
   kitty thunar rofi rofimoji neovim \
   fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-chewing fcitx5-chinese-addons \
@@ -32,7 +32,7 @@ What the less obvious ones are for:
 
 | Package | Used by |
 |---|---|
-| `jq` | `scripts/touchpad`, the Claude Code hook, voyager |
+| `jq` | `scripts/touchpad`, the Claude Code hook |
 | `lua` | `luac`, which the Claude Code hook uses to check `hyprland.lua` |
 | `libpulse` | `pactl`, in the microphone keys |
 | `tesseract`, `imagemagick`, `wl-clipboard`, `hyprshot` | `scripts/ocr` (Super+W) |
@@ -61,7 +61,7 @@ To push over SSH later: `git remote set-url origin git@github.com:Vghxv/dotfiles
 uwsm start hyprland.desktop
 ```
 
-Don't start plain `Hyprland`. `uwsm/env` sets the input method and cursor variables, and without `XCURSOR_SIZE` the startup block in `hyprland.lua` stops partway: no bar, no fcitx5. Voyager's wallpaper needs the uwsm session too.
+Don't start plain `Hyprland`. `uwsm/env` sets the input method and cursor variables, and without `XCURSOR_SIZE` the startup block in `hyprland.lua` stops partway: no bar, no fcitx5.
 
 Then enable the user services, which this repo does not track:
 
@@ -71,32 +71,17 @@ systemctl --user enable --now hypridle hyprpolkitagent
 
 ### 4. Install voyager
 
-Set up Git LFS before cloning, or the images arrive as text stubs.
-
-```bash
-git lfs install
-git clone https://github.com/Vghxv/voyager.git ~/repo/voyager
-cd ~/repo/voyager
-./eww/install.sh
-./dunst/install.sh
-./awww/install.sh        # run inside the uwsm session
-./hyprlock/install.sh    # after the wallpaper, whose sky it shows
-./doctor.sh              # checks everything
-```
-
-- Each installer names the packages it is missing. Together they need `dunst awww rust socat inotify-tools pavucontrol`, plus `networkmanager` or `iw`.
-- `eww` has to be on Hyprland's `PATH`. The volume sliders' scroll step needs the `feat/scale-scroll-amount` branch of [Vghxv/eww](https://github.com/Vghxv/eww); the AUR `eww` does not have it.
-- The boot splash (`plymouth/`) is optional and has its own [prerequisites](https://github.com/Vghxv/voyager/blob/main/plymouth/plymouth.md).
+Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there is no bar, and the keys for the bar, the power menu and light/dark (Super+G, H and T) do nothing.
 
 ### 5. System files outside `~/.config`
 
-**Webcam.** `scripts/toggle-webcam` and the bar's button disconnect the camera's USB device, which needs root. Allow only that, with `sudo visudo -f /etc/sudoers.d/webcam`, replacing `<you>`:
+**Webcam.** `scripts/toggle-webcam` disconnects the camera's USB device, which needs root. Allow only that, with `sudo visudo -f /etc/sudoers.d/webcam`, replacing `<you>`:
 
 ```
 <you> ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/bus/usb/drivers/usb/unbind, /usr/bin/tee /sys/bus/usb/drivers/usb/bind
 ```
 
-Hyprland turns the camera off at every login. Press the webcam key or the bar's button to turn it on.
+Hyprland turns the camera off at every login. Press the webcam key to turn it on.
 
 **Lock screen.** `/etc/pam.d/hyprlock` comes with the `hyprlock` package. Check that it exists before you lock the screen for the first time, because hyprlock checks your password through it.
 
