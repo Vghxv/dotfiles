@@ -1,6 +1,25 @@
 #!/bin/sh
+# Usage: touchpad [device name]   toggles the touchpad
+#
+# Without a name, uses the one pointer in `hyprctl devices` with "touchpad" in its
+# name. Exits 1 and changes nothing if there is none, or more than one.
 
 HYPRLAND_DEVICE="$1"
+
+if [ -z "$HYPRLAND_DEVICE" ]; then
+  error=""
+  HYPRLAND_DEVICE=$(hyprctl devices -j | jq -r '.mice[].name | select(test("touchpad"; "i"))')
+  case "$HYPRLAND_DEVICE" in
+  "") error="No touchpad found" ;;
+  *"
+"*) error="Several touchpads found, pass one as an argument: $HYPRLAND_DEVICE" ;;
+  esac
+  if [ -n "$error" ]; then
+    echo "touchpad: $error" >&2
+    notify-send -u critical "$error"
+    exit 1
+  fi
+fi
 
 if [ -z "$XDG_RUNTIME_DIR" ]; then
   export XDG_RUNTIME_DIR="/run/user/$(id -u)"
