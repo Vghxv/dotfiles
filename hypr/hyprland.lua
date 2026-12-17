@@ -139,7 +139,7 @@ hl.bind(key("F"), hl.dsp.exec_cmd("rofimoji --selector rofi --action copy"))
 hl.bind(key("W"), hl.dsp.exec_cmd(scripts .. "/ocr"))
 hl.bind(key("G"), hl.dsp.exec_cmd(eww_scripts .. "/bars.sh toggle"))
 hl.bind(key("H"), hl.dsp.exec_cmd(eww_scripts .. "/popup.sh power_menu"))
-hl.bind(key("T"), hl.dsp.exec_cmd(scripts .. "/voyager-theme toggle"))
+hl.bind(key("T"), hl.dsp.exec_cmd(home .. "/.local/bin/voyager-theme toggle"))
 hl.bind(key("D"), hl.dsp.exec_cmd("code"))
 hl.bind(key("I"), hl.dsp.exec_cmd(terminal .. " --class org.omarchy.airpods-tui -e airpods-tui"))
 
