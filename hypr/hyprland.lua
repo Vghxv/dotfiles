@@ -221,3 +221,6 @@ hl.window_rule({
     center = true,
     size = { 615, 486 },
 })
+
+-- Per-machine overrides: hypr/local.lua, gitignored and optional. Keep this last.
+pcall(require, "local")
