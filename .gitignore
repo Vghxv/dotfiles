@@ -4,6 +4,7 @@
 
 # ── Repo ────────────────────────────────────
 !/.gitignore
+!/README.md
 !/.editorconfig
 !/stylua.toml
 
