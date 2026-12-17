@@ -1,5 +1,8 @@
 # ~/.config/uwsm/env
 
+# programs installed for this user only, cargo's included
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+
 export QT_IM_MODULE=fcitx
 export XMODIFIERS=@im=fcitx
 export SDL_IM_MODULE=fcitx
