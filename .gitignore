@@ -17,13 +17,15 @@
 !/hypr/.luarc.json
 !/hypr/hyprland.lua
 !/hypr/hypridle.conf
-!/hypr/hyprmon.lua
 
 # ── Desktop ─────────────────────────────────
 !/kitty/
 !/rofi/
 !/uwsm/
 !/scripts/
+# installed by github.com/Vghxv/voyager
+/scripts/voyager-theme
+/scripts/voyager-sky
 
 # ── Editor ──────────────────────────────────
 !/nvim/
