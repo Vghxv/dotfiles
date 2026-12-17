@@ -1,11 +1,31 @@
 #!/bin/bash
 # Usage: toggle-webcam [on|off]   (no argument = toggle)
+#
+# Turns the webcam on/off by binding/unbinding its USB device.
+# Exits 1 and changes nothing if no webcam is found.
 
-# Webcam USB ID from `v4l2-ctl` → usb-0000:00:14.0-3 → /sys/bus/usb/devices/1-3
-DEVICE_ID="1-3"
 DRIVER_PATH="/sys/bus/usb/drivers/usb"
-DEVICE_PATH="/sys/bus/usb/devices/$DEVICE_ID"
-NOTIFY_TITLE="Camera Status"
+
+# The first USB device with a video interface (class 0e) or "cam" in its product
+# name. The name check finds it while it is unbound too, since unbinding removes
+# the interfaces but not the device. Same detection as voyager's eww/scripts/webcam.sh.
+find_webcam() {
+    local d
+    for d in /sys/bus/usb/devices/*/; do
+        d=${d%/}
+        [[ -f "$d/product" ]] || continue
+        if grep -qx 0e "$d"/*:*/bInterfaceClass 2>/dev/null || grep -qi cam "$d/product"; then
+            basename "$d"
+            return
+        fi
+    done
+}
+
+DEVICE_ID=$(find_webcam)
+if [[ -z "$DEVICE_ID" ]]; then
+    echo "toggle-webcam: no webcam found" >&2
+    exit 1
+fi
 
 is_on() { [ -e "$DRIVER_PATH/$DEVICE_ID" ]; }
 cam_off() { is_on && echo "$DEVICE_ID" | sudo tee "$DRIVER_PATH/unbind" > /dev/null; }
