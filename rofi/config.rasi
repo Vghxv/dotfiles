@@ -18,7 +18,7 @@ configuration {
     show-icons: true;
     icon-theme: "Papirus";
     font: "JetBrainsMono Nerd Font 12";
-    terminal: "alacritty";
+    terminal: "kitty";
     drun-display-format: "{icon} {name}";
     location: 0;
     yoffset: 0;
