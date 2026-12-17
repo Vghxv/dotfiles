@@ -122,7 +122,7 @@ AirPods that were paired before the line was there have to be removed and paired
 |---|---|---|
 | Charger detection | `systemd-ac-power; echo $?` prints 0 plugged in, 1 on battery | `hypr/hypridle.conf`, which picks its idle timeouts by it |
 | Screen scale | `hyprctl monitors`; text is a comfortable size | `hypr/local.lua`, see below. The shared config sets 1 for every monitor |
-| External monitor | it runs at its best mode | `hypr/local.lua`. The shared config fixes `HDMI-A-1` at 1920x1080@60; other outputs use their preferred mode |
+| External monitor | `hyprctl monitors` shows the resolution and refresh rate you want | `hypr/local.lua`. The shared config uses the preferred mode of every monitor |
 | Cursor size | it looks right at your scale | `XCURSOR_SIZE` in `uwsm/env` |
 | Touchpad | `hyprctl devices -j \| jq -r '.mice[].name'` lists exactly one name with `touchpad` in it | otherwise pass the name to `scripts/touchpad` in `hypr/hyprland.lua` |
 | Webcam | `scripts/toggle-webcam on`, then `off`, then `on` again | a camera without "cam" in its USB product name can't be found again once it is off |
