@@ -27,6 +27,14 @@
 /scripts/voyager-theme
 /scripts/voyager-sky
 
+# ── systemd ─────────────────────────────────
+# only this drop-in; voyager and `systemctl enable` own the rest
+!/systemd/
+/systemd/*
+!/systemd/user/
+/systemd/user/*
+!/systemd/user/airpods-tui.service.d/
+
 # ── Editor ──────────────────────────────────
 !/nvim/
 
