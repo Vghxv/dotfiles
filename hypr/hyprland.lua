@@ -15,7 +15,6 @@ local terminal = "kitty"
 local fileManager = "thunar"
 local menu = "rofi -show drun"
 local browser = "brave --password-store=basic"
-local touch_pad = "elan1200:00-04f3:309f-touchpad"
 
 -------------------
 ---- AUTOSTART ----
@@ -116,7 +115,6 @@ anim("workspacesOut", 1.94, "almostLinear", "fade")
 ---- INPUT ----
 ---------------
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.device({ name = touch_pad, enabled = true })
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -186,7 +184,7 @@ hl.bind("SHIFT + XF86AudioMute", hl.dsp.exec_cmd(if_mic .. "wpctl set-mute @DEFA
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 5%+"), le)
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 5%-"), le)
 hl.bind("XF86WebCam", hl.dsp.exec_cmd(scripts .. "/toggle-webcam"), le)
-hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(scripts .. "/touchpad " .. touch_pad))
+hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(scripts .. "/touchpad"))
 
 -- Requires playerctl
 local l = { locked = true }
