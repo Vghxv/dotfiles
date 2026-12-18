@@ -119,21 +119,7 @@ hl.bind("XF86WebCam", hl.dsp.exec_cmd(scripts .. "/toggle-webcam"), { locked = t
 
 **Lock screen.** `/etc/pam.d/hyprlock` comes with the `hyprlock` package. Check that it exists before you lock the screen for the first time, because hyprlock checks your password through it.
 
-**AirPods.** [airpods-tui](https://github.com/annoyedmilk/airpods-tui) needs this line under `[General]` in `/etc/bluetooth/main.conf`:
-
-```
-DeviceID = bluetooth:004C:0000:0000
-```
-
-The AUR package adds it. Without it AirPods still play audio, but battery and noise control stay empty. Then:
-
-```bash
-sudo systemctl enable --now bluetooth
-sudo systemctl restart bluetooth
-systemctl --user enable --now airpods-tui
-```
-
-AirPods that were paired before the line was there have to be removed and paired again.
+**AirPods.** [airpods-tui](https://github.com/annoyedmilk/airpods-tui) (Super+I) needs a Bluetooth setting and its own services. Follow [its README](https://github.com/annoyedmilk/airpods-tui#readme).
 
 ## Check after the first login
 
