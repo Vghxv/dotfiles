@@ -16,7 +16,7 @@ alias ya='yazi'
 
 
 #EXPORT
-export EDITOR=vim
+export EDITOR=nvim
 # the Java that `archlinux-java set` picks
 export JAVA_HOME=/usr/lib/jvm/default
 
