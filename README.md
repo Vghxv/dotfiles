@@ -18,7 +18,7 @@ sudo pacman -S --needed git git-lfs openssh jq lua \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland \
   kitty thunar gvfs tumbler rofi rofimoji neovim \
   fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-chewing fcitx5-chinese-addons \
-  pipewire-pulse wireplumber libpulse playerctl brightnessctl bluez-utils \
+  pipewire-pulse wireplumber libpulse playerctl brightnessctl bluez bluez-utils blueman \
   tesseract tesseract-data-eng imagemagick wl-clipboard libnotify \
   adw-gtk-theme ttf-firacode-nerd ttf-jetbrains-mono-nerd papirus-icon-theme \
   noto-fonts-cjk noto-fonts-emoji
@@ -51,6 +51,7 @@ What the less obvious ones are for:
 | `xdg-desktop-portal-gtk` | the file chooser, which the Hyprland portal doesn't have |
 | `qt5-wayland`, `qt6-wayland` | Qt apps such as `fcitx5-configtool` running natively on Wayland |
 | `gvfs`, `tumbler` | trash, removable drives and thumbnails in Thunar |
+| `bluez`, `bluez-utils`, `blueman` | Bluetooth: the `bluetooth` service, `bluetoothctl`, and a window to pair devices |
 
 ### 2. Check out this repo into `~/.config`
 
@@ -92,6 +93,12 @@ Then enable the user services, which this repo does not track:
 
 ```bash
 systemctl --user enable --now hypridle hyprpolkitagent ssh-agent.socket
+```
+
+And Bluetooth, a system service:
+
+```bash
+sudo systemctl enable --now bluetooth
 ```
 
 ### 4. Install voyager
