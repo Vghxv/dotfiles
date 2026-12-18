@@ -7,6 +7,9 @@ export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 # is asked once instead of on every SSH connection (Git LFS opens several per push)
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
+# the Java that `archlinux-java set` picks
+export JAVA_HOME=/usr/lib/jvm/default
+
 export QT_IM_MODULE=fcitx
 export XMODIFIERS=@im=fcitx
 export SDL_IM_MODULE=fcitx
