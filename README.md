@@ -29,7 +29,7 @@ For other ways to install Neovim, see [neovim.io](https://neovim.io/).
 From the AUR, with [yay](https://github.com/Jguer/yay), which has to be installed first:
 
 ```bash
-yay -S --needed brave-bin visual-studio-code-bin airpods-tui-bin rose-pine-cursor rose-pine-hyprcursor
+yay -S --needed brave-bin visual-studio-code-bin rose-pine-cursor rose-pine-hyprcursor
 ```
 
 What the less obvious ones are for:
@@ -48,7 +48,6 @@ What the less obvious ones are for:
 | `noto-fonts-emoji` | rofimoji (Super+F) |
 | `openssh` | `ssh-agent.socket`, which `SSH_AUTH_SOCK` in `uwsm/env` points to |
 | `git-lfs` | cloning voyager, whose images are in Git LFS |
-| `bluez-utils` | `bluetoothctl`, to pair the AirPods |
 | `xdg-desktop-portal-gtk` | the file chooser, which the Hyprland portal doesn't have |
 | `qt5-wayland`, `qt6-wayland` | Qt apps such as `fcitx5-configtool` running natively on Wayland |
 | `gvfs`, `tumbler` | trash, removable drives and thumbnails in Thunar |
