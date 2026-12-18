@@ -17,8 +17,6 @@ alias ya='yazi'
 
 #EXPORT
 export EDITOR=nvim
-# the Java that `archlinux-java set` picks
-export JAVA_HOME=/usr/lib/jvm/default
 
 export PATH=$PATH:$HOME/go/bin
 export PATH=$PATH:$HOME/.local/bin/
