@@ -13,16 +13,20 @@ The bar, notifications, lock screen, wallpaper and light/dark switch are a separ
 From the Arch repositories:
 
 ```bash
-sudo pacman -S --needed git jq lua \
-  hyprland uwsm hyprlock hypridle hyprpolkitagent hyprshot xdg-desktop-portal-hyprland \
-  kitty thunar rofi rofimoji neovim \
+sudo pacman -S --needed git git-lfs openssh jq lua \
+  hyprland uwsm hyprlock hypridle hyprpolkitagent hyprshot \
+  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland \
+  kitty thunar gvfs tumbler rofi rofimoji neovim \
   fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-chewing fcitx5-chinese-addons \
-  pipewire-pulse wireplumber libpulse playerctl brightnessctl \
+  pipewire-pulse wireplumber libpulse playerctl brightnessctl bluez-utils \
   tesseract tesseract-data-eng imagemagick wl-clipboard libnotify \
-  adw-gtk-theme ttf-firacode-nerd ttf-jetbrains-mono-nerd papirus-icon-theme
+  adw-gtk-theme ttf-firacode-nerd ttf-jetbrains-mono-nerd papirus-icon-theme \
+  noto-fonts-cjk noto-fonts-emoji
 ```
 
-From the AUR:
+For other ways to install Neovim, see [neovim.io](https://neovim.io/).
+
+From the AUR, with [yay](https://github.com/Jguer/yay), which has to be installed first:
 
 ```bash
 yay -S --needed brave-bin visual-studio-code-bin airpods-tui-bin rose-pine-cursor rose-pine-hyprcursor
@@ -40,6 +44,14 @@ What the less obvious ones are for:
 | `rose-pine-cursor`, `rose-pine-hyprcursor` | the cursor themes set in `uwsm/` and `hyprland.lua` |
 | `adw-gtk-theme` | the `adw-gtk3` GTK theme |
 | `papirus-icon-theme`, the Nerd Fonts | rofi and kitty |
+| `noto-fonts-cjk` | Chinese typed with fcitx5 |
+| `noto-fonts-emoji` | rofimoji (Super+F) |
+| `openssh` | `ssh-agent.socket`, which `SSH_AUTH_SOCK` in `uwsm/env` points to |
+| `git-lfs` | cloning voyager, whose images are in Git LFS |
+| `bluez-utils` | `bluetoothctl`, to pair the AirPods |
+| `xdg-desktop-portal-gtk` | the file chooser, which the Hyprland portal doesn't have |
+| `qt5-wayland`, `qt6-wayland` | Qt apps such as `fcitx5-configtool` running natively on Wayland |
+| `gvfs`, `tumbler` | trash, removable drives and thumbnails in Thunar |
 
 ### 2. Check out this repo into `~/.config`
 
@@ -80,7 +92,7 @@ Don't start plain `Hyprland`. `uwsm/env` sets the input method and cursor variab
 Then enable the user services, which this repo does not track:
 
 ```bash
-systemctl --user enable --now hypridle hyprpolkitagent
+systemctl --user enable --now hypridle hyprpolkitagent ssh-agent.socket
 ```
 
 ### 4. Install voyager
