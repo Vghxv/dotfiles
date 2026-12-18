@@ -34,6 +34,16 @@
 # ── Editor ──────────────────────────────────
 !/nvim/
 
+# ── Input method ────────────────────────────
+# not conf/cached_layouts (a cache) or fcitx5's temp files (profile_xxxxxx)
+!/fcitx5/
+/fcitx5/*
+!/fcitx5/config
+!/fcitx5/profile
+!/fcitx5/conf/
+/fcitx5/conf/*
+!/fcitx5/conf/*.conf
+
 # ── Never track (applies inside tracked dirs) ─
 *.bak
 *.bak/
