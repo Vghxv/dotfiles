@@ -1,0 +1,46 @@
+#
+# ~/.config/bash/bashrc: shared bash config, loaded by ~/.bashrc.
+# Settings for one machine only go in ~/.bashrc itself, after the line that loads this file.
+#
+
+# ALIAS
+alias ls="eza -l --header"
+
+alias lsa="eza -al --header"
+
+alias grep='grep --color=auto'
+
+alias vim='nvim'
+
+alias ya='yazi'
+
+
+#EXPORT
+export EDITOR=vim
+# the Java that `archlinux-java set` picks
+export JAVA_HOME=/usr/lib/jvm/default
+
+export PATH=$PATH:$HOME/go/bin
+export PATH=$PATH:$HOME/.local/bin/
+
+PS1='\[\e[1;36m\]\u@\h \[\e[1;32m\]\w\[\e[0m\] ✘ '
+
+# PS1='[\u@\h \W]\$ '
+# PS1='\[\e[1;32m\]\u@\h \w \$ \[\e[0m\]'
+# PS1='\[\e[0;36m\]\u\[\e[0m\]@\[\e[1;34m\]\h\[\e[0m\]:\[\e[1;32m\]\w\[\e[0m\]\n\[\e[1;33m\]❯ \[\e[0m\]'
+
+# Update mirrorlist
+udm() {
+  if [ "$#" -eq 0 ]; then
+    echo "Updating mirrorlist with latest, fastest mirrors (no country filter)..."
+    sudo reflector --latest 10 --sort rate --save /etc/pacman.d/mirrorlist
+  else
+    echo "Updating mirrorlist for countries: $*"
+    sudo reflector --latest 10 --sort rate --country "$@" --save /etc/pacman.d/mirrorlist
+  fi
+}
+
+#Configure Keyboard
+configure_keyboard() {
+  sudo libinput debug-events
+}
