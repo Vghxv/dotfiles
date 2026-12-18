@@ -67,7 +67,7 @@ source ~/.config/bash/bashrc
 EOF
 ```
 
-Settings for one machine only go at the end of `~/.bashrc`, which is not in the repo. The shared config uses `eza`, `yazi`, `rclone`, `reflector` and `libinput-tools`: `sudo pacman -S --needed eza yazi rclone reflector libinput-tools`.
+Settings for one machine only go at the end of `~/.bashrc`, which is not in the repo. Git works the same way: it reads the shared `git/config` from this repo, then `~/.gitconfig` for anything only this machine needs, like `safe.directory`. The shared config uses `eza`, `yazi`, `rclone`, `reflector` and `libinput-tools`: `sudo pacman -S --needed eza yazi rclone reflector libinput-tools`.
 
 ### 3. Start Hyprland through uwsm
 
