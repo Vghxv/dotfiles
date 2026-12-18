@@ -17,7 +17,7 @@ alias ya='yazi'
 alias onedrive="rclone --vfs-cache-mode writes mount OneDrive: ~/OneDrive &"
 
 #EXPORT
-export EDITOR=vim
+export EDITOR=nvim
 # the Java that `archlinux-java set` picks
 export JAVA_HOME=/usr/lib/jvm/default
 
