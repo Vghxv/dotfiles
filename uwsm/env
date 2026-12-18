@@ -3,6 +3,10 @@
 # programs installed for this user only, cargo's included
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
+# ssh-agent from openssh's ssh-agent.socket user unit, so the key's passphrase
+# is asked once instead of on every SSH connection (Git LFS opens several per push)
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
 export QT_IM_MODULE=fcitx
 export XMODIFIERS=@im=fcitx
 export SDL_IM_MODULE=fcitx
