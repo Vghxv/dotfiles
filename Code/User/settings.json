@@ -1,0 +1,16 @@
+{
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "workbench.iconTheme": "vscode-icons",
+    "workbench.colorTheme": "Dark Modern",
+    "claudeCode.preferredLocation": "panel",
+    "chat.viewSessions.orientation": "stacked",
+    "files.autoSave": "afterDelay",
+    "ocaml.server.syntaxDocumentation": true,
+    "claudeCode.hideOnboarding": true,
+    "security.workspace.trust.untrustedFiles": "open",
+    "[lua]": {
+        "editor.defaultFormatter": "JohnnyMorganz.stylua",
+        "editor.formatOnSave": true
+    },
+    "claudeCode.newLook": true
+}
