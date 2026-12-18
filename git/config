@@ -1,0 +1,9 @@
+# Shared git config. Git reads this before ~/.gitconfig, which keeps
+# the settings for one machine only.
+[init]
+	defaultBranch = main
+[user]
+	email = 91513507+Vghxv@users.noreply.github.com
+	name = Vincent
+[alias]
+	graph = log --graph --oneline --all --decorate
