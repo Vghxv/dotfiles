@@ -55,6 +55,20 @@ git checkout -f -t origin/main
 
 To push over SSH later: `git remote set-url origin git@github.com:Vghxv/dotfiles.git`.
 
+Bash doesn't read `~/.config`, so make `~/.bashrc` load the shared config. Keep a copy of the old file for any lines worth moving over:
+
+```bash
+mv ~/.bashrc ~/.bashrc.orig
+cat > ~/.bashrc <<'EOF'
+[[ $- != *i* ]] && return
+source ~/.config/bash/bashrc
+
+# ---- This machine only. Installers append below. ----
+EOF
+```
+
+Settings for one machine only go at the end of `~/.bashrc`, which is not in the repo. Git works the same way: it reads the shared `git/config` from this repo, then `~/.gitconfig` for anything only this machine needs, like `safe.directory`. The shared config uses `eza`, `yazi`, `rclone`, `reflector` and `libinput-tools`: `sudo pacman -S --needed eza yazi rclone reflector libinput-tools`.
+
 ### 3. Start Hyprland through uwsm
 
 ```bash

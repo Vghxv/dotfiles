@@ -25,6 +25,12 @@
 !/uwsm/
 !/scripts/
 
+# ── Shell and git ───────────────────────────
+!/bash/
+!/git/
+/git/*
+!/git/config
+
 # ── Editor ──────────────────────────────────
 !/nvim/
 
