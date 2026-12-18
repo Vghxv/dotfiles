@@ -18,7 +18,7 @@ sudo pacman -S --needed git git-lfs openssh jq lua \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland \
   kitty thunar gvfs tumbler rofi rofimoji neovim \
   fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-chewing fcitx5-chinese-addons \
-  pipewire-pulse wireplumber libpulse playerctl brightnessctl bluez-utils \
+  pipewire-pulse wireplumber libpulse playerctl brightnessctl bluez bluez-utils blueman \
   tesseract tesseract-data-eng imagemagick wl-clipboard libnotify \
   adw-gtk-theme ttf-firacode-nerd ttf-jetbrains-mono-nerd papirus-icon-theme \
   noto-fonts-cjk noto-fonts-emoji
@@ -29,7 +29,7 @@ For other ways to install Neovim, see [neovim.io](https://neovim.io/).
 From the AUR, with [yay](https://github.com/Jguer/yay), which has to be installed first:
 
 ```bash
-yay -S --needed brave-bin visual-studio-code-bin airpods-tui-bin rose-pine-cursor rose-pine-hyprcursor
+yay -S --needed brave-bin visual-studio-code-bin rose-pine-cursor rose-pine-hyprcursor
 ```
 
 What the less obvious ones are for:
@@ -48,10 +48,10 @@ What the less obvious ones are for:
 | `noto-fonts-emoji` | rofimoji (Super+F) |
 | `openssh` | `ssh-agent.socket`, which `SSH_AUTH_SOCK` in `uwsm/env` points to |
 | `git-lfs` | cloning voyager, whose images are in Git LFS |
-| `bluez-utils` | `bluetoothctl`, to pair the AirPods |
 | `xdg-desktop-portal-gtk` | the file chooser, which the Hyprland portal doesn't have |
 | `qt5-wayland`, `qt6-wayland` | Qt apps such as `fcitx5-configtool` running natively on Wayland |
 | `gvfs`, `tumbler` | trash, removable drives and thumbnails in Thunar |
+| `bluez`, `bluez-utils`, `blueman` | Bluetooth: the `bluetooth` service, `bluetoothctl`, and a window to pair devices |
 
 ### 2. Check out this repo into `~/.config`
 
@@ -95,6 +95,12 @@ Then enable the user services, which this repo does not track:
 systemctl --user enable --now hypridle hyprpolkitagent ssh-agent.socket
 ```
 
+And Bluetooth, a system service:
+
+```bash
+sudo systemctl enable --now bluetooth
+```
+
 ### 4. Install voyager
 
 Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there is no bar, and the keys for the bar, the power menu and light/dark (Super+G, H and T) do nothing.
@@ -107,25 +113,19 @@ Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there i
 <you> ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/bus/usb/drivers/usb/unbind, /usr/bin/tee /sys/bus/usb/drivers/usb/bind
 ```
 
-Hyprland turns the camera off at every login. Press the webcam key to turn it on.
+Only machines that need it get this, through `hypr/local.lua` (see [Settings for one machine only](#settings-for-one-machine-only)). These lines turn the camera off at every login and make the webcam key toggle it:
+
+```lua
+local scripts = os.getenv("HOME") .. "/.config/scripts"
+hl.on("hyprland.start", function()
+    hl.exec_cmd(scripts .. "/toggle-webcam off")
+end)
+hl.bind("XF86WebCam", hl.dsp.exec_cmd(scripts .. "/toggle-webcam"), { locked = true, repeating = true })
+```
 
 **Lock screen.** `/etc/pam.d/hyprlock` comes with the `hyprlock` package. Check that it exists before you lock the screen for the first time, because hyprlock checks your password through it.
 
-**AirPods.** [airpods-tui](https://github.com/annoyedmilk/airpods-tui) needs this line under `[General]` in `/etc/bluetooth/main.conf`:
-
-```
-DeviceID = bluetooth:004C:0000:0000
-```
-
-The AUR package adds it. Without it AirPods still play audio, but battery and noise control stay empty. Then:
-
-```bash
-sudo systemctl enable --now bluetooth
-sudo systemctl restart bluetooth
-systemctl --user enable --now airpods-tui
-```
-
-AirPods that were paired before the line was there have to be removed and paired again.
+**AirPods.** [airpods-tui](https://github.com/annoyedmilk/airpods-tui) (Super+I) needs a Bluetooth setting and its own services. Follow [its README](https://github.com/annoyedmilk/airpods-tui#readme).
 
 ## Check after the first login
 
@@ -137,7 +137,7 @@ AirPods that were paired before the line was there have to be removed and paired
 | Cursor size | it looks right at your scale | `XCURSOR_SIZE` in `uwsm/env` |
 | Touchpad | `hyprctl devices -j \| jq -r '.mice[].name'` lists exactly one name with `touchpad` in it | otherwise pass the name to `scripts/touchpad` in `hypr/hyprland.lua` |
 | Webcam | `scripts/toggle-webcam on`, then `off`, then `on` again | a camera without "cam" in its USB product name can't be found again once it is off |
-| Function keys | `wev` (from `pacman -S wev`) shows `XF86WebCam` and `XF86TouchpadToggle` for the keys you expect | the binds in `hypr/hyprland.lua` |
+| Function keys | `wev` (from `pacman -S wev`) shows `XF86WebCam` and `XF86TouchpadToggle` for the keys you expect | the binds in `hypr/hyprland.lua`, or `hypr/local.lua` for the webcam key |
 
 ### Settings for one machine only
 

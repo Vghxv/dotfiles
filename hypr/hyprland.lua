@@ -26,7 +26,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd('gsettings set org.gnome.desktop.interface cursor-theme "BreezeX-RosePine-Linux"')
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size " .. cursor_size)
     hl.exec_cmd("uwsm app -- " .. eww_scripts .. "/bars.sh watch")
-    hl.exec_cmd(scripts .. "/toggle-webcam off")
     hl.exec_cmd("fcitx5 -d")
 end)
 
@@ -183,7 +182,6 @@ hl.bind("SHIFT + XF86AudioLowerVolume", hl.dsp.exec_cmd(if_mic .. "wpctl set-vol
 hl.bind("SHIFT + XF86AudioMute", hl.dsp.exec_cmd(if_mic .. "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), le)
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 5%+"), le)
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 5%-"), le)
-hl.bind("XF86WebCam", hl.dsp.exec_cmd(scripts .. "/toggle-webcam"), le)
 hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(scripts .. "/touchpad"))
 
 -- Requires playerctl
