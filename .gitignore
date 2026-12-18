@@ -34,6 +34,13 @@
 # ── Editor ──────────────────────────────────
 !/nvim/
 
+# VS Code: only the settings, not its app data
+!/Code/
+/Code/*
+!/Code/User/
+/Code/User/*
+!/Code/User/settings.json
+
 # ── Input method ────────────────────────────
 # not conf/cached_layouts (a cache) or fcitx5's temp files (profile_xxxxxx)
 !/fcitx5/
