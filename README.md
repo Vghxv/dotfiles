@@ -107,7 +107,15 @@ Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there i
 <you> ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/bus/usb/drivers/usb/unbind, /usr/bin/tee /sys/bus/usb/drivers/usb/bind
 ```
 
-Hyprland turns the camera off at every login. Press the webcam key to turn it on.
+Only machines that need it get this, through `hypr/local.lua` (see [Settings for one machine only](#settings-for-one-machine-only)). These lines turn the camera off at every login and make the webcam key toggle it:
+
+```lua
+local scripts = os.getenv("HOME") .. "/.config/scripts"
+hl.on("hyprland.start", function()
+    hl.exec_cmd(scripts .. "/toggle-webcam off")
+end)
+hl.bind("XF86WebCam", hl.dsp.exec_cmd(scripts .. "/toggle-webcam"), { locked = true, repeating = true })
+```
 
 **Lock screen.** `/etc/pam.d/hyprlock` comes with the `hyprlock` package. Check that it exists before you lock the screen for the first time, because hyprlock checks your password through it.
 
@@ -137,7 +145,7 @@ AirPods that were paired before the line was there have to be removed and paired
 | Cursor size | it looks right at your scale | `XCURSOR_SIZE` in `uwsm/env` |
 | Touchpad | `hyprctl devices -j \| jq -r '.mice[].name'` lists exactly one name with `touchpad` in it | otherwise pass the name to `scripts/touchpad` in `hypr/hyprland.lua` |
 | Webcam | `scripts/toggle-webcam on`, then `off`, then `on` again | a camera without "cam" in its USB product name can't be found again once it is off |
-| Function keys | `wev` (from `pacman -S wev`) shows `XF86WebCam` and `XF86TouchpadToggle` for the keys you expect | the binds in `hypr/hyprland.lua` |
+| Function keys | `wev` (from `pacman -S wev`) shows `XF86WebCam` and `XF86TouchpadToggle` for the keys you expect | the binds in `hypr/hyprland.lua`, or `hypr/local.lua` for the webcam key |
 
 ### Settings for one machine only
 
