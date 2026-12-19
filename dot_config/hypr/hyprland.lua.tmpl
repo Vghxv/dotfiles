@@ -1,3 +1,4 @@
+-- chezmoi:template:left-delimiter="--[[{{" right-delimiter="}}]]"
 ------------------
 ---- MONITORS ----
 ------------------
@@ -217,5 +218,12 @@ hl.window_rule({
     size = { 615, 486 },
 })
 
--- Per-machine overrides: hypr/local.lua, gitignored and optional. Keep this last.
-pcall(require, "local")
+---------------------------
+---- THIS MACHINE ONLY ----
+---------------------------
+-- chezmoi adds .chezmoitemplates/machines/<machine>/hyprland.lua here. Keep this last.
+-- In the repo copy, chezmoi's template tags are written as Lua comments (its first line
+-- there sets that up), so the file stays valid Lua.
+--[[{{- if stat (joinPath .chezmoi.sourceDir ".chezmoitemplates/machines" .machine "hyprland.lua") }}]]
+--[[{{ includeTemplate (printf "machines/%s/hyprland.lua" .machine) . | trim }}]]
+--[[{{- end }}]]
