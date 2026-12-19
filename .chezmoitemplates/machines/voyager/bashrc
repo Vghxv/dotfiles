@@ -6,3 +6,25 @@ alias umountd="sudo umount /mnt/d"
 export PATH=$PATH:/usr/local/go/bin
 export PATH=$PATH:$HOME/openshift/
 export PATH=$PATH:$HOME/terraform/
+
+. "$HOME/.cargo/env"
+
+# NVM
+source /usr/share/nvm/init-nvm.sh
+
+# PYENV
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - bash)"
+
+# BEGIN opam configuration
+# This is useful if you're using opam as it adds:
+#   - the correct directories to the PATH
+#   - auto-completion for the opam binary
+# This section can be safely removed at any time if needed.
+test -r '{{ .chezmoi.homeDir }}/.opam/opam-init/init.sh' && . '{{ .chezmoi.homeDir }}/.opam/opam-init/init.sh' >/dev/null 2>/dev/null || true
+# END opam configuration
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

@@ -51,14 +51,13 @@ What the less obvious ones are for:
 | `openssh` | `ssh-agent.socket`, which `SSH_AUTH_SOCK` in `uwsm/env` points to |
 | `xdg-desktop-portal-gtk` | the file chooser, which the Hyprland portal doesn't have |
 | `qt5-wayland`, `qt6-wayland` | Qt apps running natively on Wayland |
-| `eza` | `ls` in `bash/bashrc` |
+| `eza` | `ls` in `~/.bashrc` |
 
 ### 2. Install the dotfiles with chezmoi
 
-A fresh Arch install already has a `~/.bashrc`, and chezmoi writes its own (a few lines that load `~/.config/bash/bashrc`) only if there is none. So move the old one aside first, and keep it for any lines worth moving over:
+chezmoi replaces `~/.bashrc` too, and `chezmoi diff` shows what that drops.
 
 ```bash
-mv ~/.bashrc ~/.bashrc.orig
 chezmoi init Vghxv   # clones github.com/Vghxv/dotfiles into ~/.local/share/chezmoi, asks for the machine name
 chezmoi diff         # what apply would change: check it for files you want to keep
 chezmoi apply
@@ -105,9 +104,9 @@ Each machine can have a folder `.chezmoitemplates/machines/<name>/`, named after
 | File | Is added to |
 |---|---|
 | `local.lua` | `hypr/local.lua`, which `hyprland.lua` loads last: monitors and scale, the webcam and touchpad keys |
-| `bashrc` | the end of `bash/bashrc` |
+| `bashrc` | the end of `~/.bashrc`, including the lines installers add |
 | `gitconfig` | the end of `git/config`, for example `safe.directory` |
 
 Values that shared files read are in `.chezmoidata/machines.toml`. So far that is only `cursor_size`, the `XCURSOR_SIZE` in `uwsm/env`, which defaults to 24.
 
-Installers such as nvm, pyenv and SDKMAN append to `~/.bashrc` itself. chezmoi leaves that file alone once it exists.
+Installers such as nvm, pyenv and SDKMAN append to `~/.bashrc`. When one does, `chezmoi diff` shows the new lines; move them into the machine's `bashrc`, since `chezmoi re-add` doesn't update templates. SDKMAN wants its line last, and the machine's part comes last.
