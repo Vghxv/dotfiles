@@ -1,0 +1,7 @@
+-- Per-machine overrides, loaded last by hyprland.lua.
+-- chezmoi writes this file from .chezmoitemplates/machines/{{ .machine }}/local.lua: edit that one.
+{{- $part := joinPath .chezmoi.sourceDir ".chezmoitemplates/machines" .machine "local.lua" }}
+{{- if stat $part }}
+
+{{ includeTemplate (printf "machines/%s/local.lua" .machine) . | trim }}
+{{- end }}

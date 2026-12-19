@@ -1,10 +1,10 @@
 # dotfiles
 
-My `~/.config` for Arch Linux and Hyprland 0.57 or newer. Hyprland reads `hypr/hyprland.lua`.
+My dotfiles for Arch Linux and Hyprland 0.57 or newer, managed with [chezmoi](https://www.chezmoi.io/). Hyprland reads `~/.config/hypr/hyprland.lua`.
 
 The bar, notifications, lock screen, wallpaper and light/dark switch are a separate project, [voyager](https://github.com/Vghxv/voyager).
 
-`.gitignore` ignores everything and then lists what is tracked, so a new file has to be added there first.
+This repo is chezmoi's source directory. `dot_config/` becomes `~/.config/`, and `chezmoi apply` writes the files there. Paths below are relative to `~/.config`.
 
 ## Setting up a new machine
 
@@ -13,7 +13,7 @@ The bar, notifications, lock screen, wallpaper and light/dark switch are a separ
 From the Arch repositories:
 
 ```bash
-sudo pacman -S --needed git openssh jq lua \
+sudo pacman -S --needed git chezmoi openssh jq lua \
   hyprland uwsm hyprlock hypridle hyprpolkitagent hyprshot \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland \
   kitty rofi rofimoji neovim eza \
@@ -53,33 +53,18 @@ What the less obvious ones are for:
 | `qt5-wayland`, `qt6-wayland` | Qt apps running natively on Wayland |
 | `eza` | `ls` in `bash/bashrc` |
 
-### 2. Check out this repo into `~/.config`
+### 2. Install the dotfiles with chezmoi
 
-`~/.config` already has files in it, so `git clone` refuses. The checkout below **overwrites** any file that this repo also tracks and leaves the rest alone. Back up first if there is something to keep.
-
-```bash
-cd ~/.config
-git init
-git remote add origin https://github.com/Vghxv/dotfiles.git
-git fetch
-git checkout -f -t origin/main
-```
-
-To push over SSH later: `git remote set-url origin git@github.com:Vghxv/dotfiles.git`.
-
-Bash doesn't read `~/.config`, so make `~/.bashrc` load the shared config. Keep a copy of the old file for any lines worth moving over:
+A fresh Arch install already has a `~/.bashrc`, and chezmoi writes its own (a few lines that load `~/.config/bash/bashrc`) only if there is none. So move the old one aside first, and keep it for any lines worth moving over:
 
 ```bash
 mv ~/.bashrc ~/.bashrc.orig
-cat > ~/.bashrc <<'EOF'
-[[ $- != *i* ]] && return
-source ~/.config/bash/bashrc
-
-# ---- This machine only. Installers append below. ----
-EOF
+chezmoi init Vghxv   # clones github.com/Vghxv/dotfiles into ~/.local/share/chezmoi, asks for the machine name
+chezmoi diff         # what apply would change: check it for files you want to keep
+chezmoi apply
 ```
 
-Settings for one machine only go at the end of `~/.bashrc`, which is not in the repo. Git works the same way: it reads the shared `git/config` from this repo, then `~/.gitconfig` for anything only this machine needs, like `safe.directory`.
+The machine name picks the machine's folder in `.chezmoitemplates/machines/`. A new machine works without one; see [Settings for one machine only](#settings-for-one-machine-only). To push over SSH later: `chezmoi cd`, then `git remote set-url origin git@github.com:Vghxv/dotfiles.git`.
 
 ### 3. Start Hyprland through uwsm
 
@@ -103,6 +88,26 @@ Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there i
 
 ### 5. System files outside `~/.config`
 
-**Webcam and touchpad keys.** These depend on the machine, so they are left out of the shared config. To turn them on, see [scripts/README.md](scripts/README.md). The webcam one needs a sudoers rule.
+**Webcam and touchpad keys.** These depend on the machine, so they are left out of the shared config. To turn them on, see [scripts/README.md](dot_config/scripts/README.md). The webcam one needs a sudoers rule.
 
 **Lock screen.** `/etc/pam.d/hyprlock` comes with the `hyprlock` package. Check that it exists before you lock the screen for the first time, because hyprlock checks your password through it.
+
+## Changing things
+
+Edit the files in this repo, not in `~/.config`, then run `chezmoi apply`. `chezmoi edit ~/.config/kitty/kitty.conf` opens the repo's copy of a file, and `chezmoi cd` opens a shell in the repo for git.
+
+Some apps rewrite their own files: nvim's `lazy-lock.json`, fcitx5 and VS Code. Then `chezmoi diff` shows their changes as differences, and `chezmoi re-add` copies them back into the repo.
+
+## Settings for one machine only
+
+Each machine can have a folder `.chezmoitemplates/machines/<name>/`, named after the machine name given to `chezmoi init`. Every file in it is optional:
+
+| File | Is added to |
+|---|---|
+| `local.lua` | `hypr/local.lua`, which `hyprland.lua` loads last: monitors and scale, the webcam and touchpad keys |
+| `bashrc` | the end of `bash/bashrc` |
+| `gitconfig` | the end of `git/config`, for example `safe.directory` |
+
+Values that shared files read are in `.chezmoidata/machines.toml`. So far that is only `cursor_size`, the `XCURSOR_SIZE` in `uwsm/env`, which defaults to 24.
+
+Installers such as nvm, pyenv and SDKMAN append to `~/.bashrc` itself. chezmoi leaves that file alone once it exists.

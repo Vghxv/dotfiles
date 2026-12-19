@@ -42,3 +42,9 @@ udm() {
 configure_keyboard() {
   sudo libinput debug-events
 }
+{{- $part := joinPath .chezmoi.sourceDir ".chezmoitemplates/machines" .machine "bashrc" }}
+{{- if stat $part }}
+
+# ---- This machine only, from .chezmoitemplates/machines/{{ .machine }}/bashrc ----
+{{ includeTemplate (printf "machines/%s/bashrc" .machine) . | trim }}
+{{- end }}

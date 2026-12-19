@@ -1,0 +1,4 @@
+
+export PATH=$PATH:/usr/local/go/bin
+export PATH=$PATH:$HOME/openshift/
+export PATH=$PATH:$HOME/terraform/
