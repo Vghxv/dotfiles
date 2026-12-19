@@ -1,5 +1,7 @@
 # Shared git config. Settings for one machine only come from
-# .chezmoitemplates/machines/<machine>/gitconfig, at the end.
+# .chezmoitemplates/machines/<machine>/gitconfig, at the end. Private ones,
+# such as safe.directory paths, go in ~/.config/git/config.local, which is
+# not in the repo and is read last.
 [init]
 	defaultBranch = main
 [user]
@@ -12,3 +14,5 @@
 # This machine only, from .chezmoitemplates/machines/{{ .machine }}/gitconfig
 {{ includeTemplate (printf "machines/%s/gitconfig" .machine) . | trim }}
 {{- end }}
+[include]
+	path = config.local

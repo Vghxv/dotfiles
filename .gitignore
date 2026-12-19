@@ -1,1 +1,4 @@
 /.claude/settings.local.json
+# Apps rewrite these; never track them
+/dot_config/*Code/
+/dot_config/nvim/lua/plugins/*example.lua

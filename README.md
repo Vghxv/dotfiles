@@ -32,7 +32,7 @@ From the AUR, with [yay](https://github.com/Jguer/yay), which has to be installe
 yay -S --needed rose-pine-cursor rose-pine-hyprcursor
 ```
 
-This list is only what the config here needs to work. Apps that a key merely opens (the browser on Super+B, the file manager on Super+E, the editor on Super+D, airpods-tui on Super+I) are yours to choose and install, and so are the programs behind the other shell aliases (`yazi`, `rclone`, `reflector`, `libinput-tools`).
+This list is only what the config here needs to work. Apps that a key merely opens (the browser on Super+B, the file manager on Super+E, the editor on Super+D, airpods-tui on Super+I) are yours to choose and install, and so are the programs behind the other shell aliases (`yazi`, `reflector`, `libinput-tools`).
 
 What the less obvious ones are for:
 
@@ -107,7 +107,14 @@ Each machine can have a folder `.chezmoitemplates/machines/<name>/`, named after
 |---|---|
 | `hyprland.lua` | the end of `hypr/hyprland.lua`: monitors and scale, the webcam and touchpad keys |
 | `bashrc` | the end of `~/.bashrc`, including the lines installers add |
-| `gitconfig` | the end of `git/config`, for example `safe.directory` |
+| `gitconfig` | the end of `git/config` |
+
+The repo is public, so private settings, such as disk names, mount paths, accounts and `safe.directory` paths, stay out of it. Put them in these two files, which chezmoi doesn't manage. Each is read only if it exists:
+
+| File | Read by |
+|---|---|
+| `~/.bashrc.local` | `~/.bashrc`, just before the machine's part |
+| `~/.config/git/config.local` | `git/config`, last |
 
 Values that shared files read are in `.chezmoidata/machines.toml`. So far that is only `cursor_size`, the `XCURSOR_SIZE` in `uwsm/env`, which defaults to 24.
 

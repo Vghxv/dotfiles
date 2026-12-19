@@ -2,6 +2,8 @@
 # ~/.bashrc, written by chezmoi: edit dot_bashrc.tmpl in the dotfiles repo, not this file.
 # Settings for one machine only, installers' lines included, go in
 # .chezmoitemplates/machines/<machine>/bashrc, which is added at the end.
+# Private ones, such as disk names and accounts, go in ~/.bashrc.local,
+# which is not in the repo.
 #
 
 # If not running interactively, don't do anything
@@ -17,7 +19,6 @@ alias grep='grep --color=auto'
 alias vim='nvim'
 
 alias ya='yazi'
-
 
 #EXPORT
 export EDITOR=nvim
@@ -46,6 +47,9 @@ udm() {
 configure_keyboard() {
   sudo libinput debug-events
 }
+
+# Private settings for this machine, kept out of the repo
+[[ -r ~/.bashrc.local ]] && . ~/.bashrc.local
 {{- $part := joinPath .chezmoi.sourceDir ".chezmoitemplates/machines" .machine "bashrc" }}
 {{- if stat $part }}
 
