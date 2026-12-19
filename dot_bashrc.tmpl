@@ -1,7 +1,11 @@
 #
-# ~/.config/bash/bashrc: shared bash config, loaded by ~/.bashrc.
-# Settings for one machine only go in ~/.bashrc itself, after the line that loads this file.
+# ~/.bashrc, written by chezmoi: edit dot_bashrc.tmpl in the dotfiles repo, not this file.
+# Settings for one machine only, installers' lines included, go in
+# .chezmoitemplates/machines/<machine>/bashrc, which is added at the end.
 #
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
 
 # ALIAS
 alias ls="eza -l --header"
