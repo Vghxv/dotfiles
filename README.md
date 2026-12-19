@@ -97,13 +97,15 @@ Edit the files in this repo, not in `~/.config`, then run `chezmoi apply`. `chez
 
 Some apps rewrite their own files: nvim's `lazy-lock.json`, fcitx5 and VS Code. Then `chezmoi diff` shows their changes as differences, and `chezmoi re-add` copies them back into the repo.
 
+`hyprland.lua`, `~/.bashrc`, `git/config` and `uwsm/env` are templates, which `re-add` skips. For those, always edit the repo copy: a change made to the file in `~/.config` is lost at the next `chezmoi apply`.
+
 ## Settings for one machine only
 
 Each machine can have a folder `.chezmoitemplates/machines/<name>/`, named after the machine name given to `chezmoi init`. Every file in it is optional:
 
 | File | Is added to |
 |---|---|
-| `local.lua` | `hypr/local.lua`, which `hyprland.lua` loads last: monitors and scale, the webcam and touchpad keys |
+| `hyprland.lua` | the end of `hypr/hyprland.lua`: monitors and scale, the webcam and touchpad keys |
 | `bashrc` | the end of `~/.bashrc`, including the lines installers add |
 | `gitconfig` | the end of `git/config`, for example `safe.directory` |
 

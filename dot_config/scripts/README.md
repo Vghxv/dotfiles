@@ -1,6 +1,6 @@
 # scripts
 
-Small scripts that keys in `hypr/hyprland.lua` run. `ocr` is on for every machine. `toggle-webcam` and `touchpad` depend on the hardware, so a machine turns them on in its own `local.lua`: `.chezmoitemplates/machines/<name>/local.lua` in the repo, which chezmoi installs as `hypr/local.lua`. `hyprland.lua` loads that file last.
+Small scripts that keys in `hypr/hyprland.lua` run. `ocr` is on for every machine. `toggle-webcam` and `touchpad` depend on the hardware, so a machine turns them on in its own part of `hyprland.lua`: `.chezmoitemplates/machines/<name>/hyprland.lua` in the repo, which chezmoi adds to the end of `hypr/hyprland.lua`. `scripts`, the path to this folder, is already defined there.
 
 ## ocr
 
@@ -22,10 +22,9 @@ Unbinding needs root, so allow only that, with `sudo visudo -f /etc/sudoers.d/we
 <you> ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/bus/usb/drivers/usb/unbind, /usr/bin/tee /sys/bus/usb/drivers/usb/bind
 ```
 
-Then add this to the machine's `local.lua`. It turns the camera off at every login and makes the webcam key toggle it:
+Then add this to the machine's `hyprland.lua`. It turns the camera off at every login and makes the webcam key toggle it:
 
 ```lua
-local scripts = os.getenv("HOME") .. "/.config/scripts"
 hl.on("hyprland.start", function()
     hl.exec_cmd(scripts .. "/toggle-webcam off")
 end)
@@ -42,13 +41,10 @@ touchpad [device name]
 
 Turns the touchpad on or off, with a notification. Without a name, it uses the one device in `hyprctl devices` with "touchpad" in its name. It exits 1 and changes nothing if there is none, or more than one. It needs `jq` and `libnotify`.
 
-To turn it on, add this to the machine's `local.lua`:
+To turn it on, add this to the machine's `hyprland.lua`:
 
 ```lua
-local scripts = os.getenv("HOME") .. "/.config/scripts"
 hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(scripts .. "/touchpad"))
 ```
 
 `hyprctl devices -j | jq -r '.mice[].name'` lists the device names. If more than one has "touchpad" in it, pass the one you want: `scripts .. "/touchpad elan1200:00-04f3:309f-touchpad"`. To check what the key sends, run `wev` and look for `XF86TouchpadToggle`.
-
-If both are in the same `local.lua`, `local scripts = ...` only needs to be there once.
