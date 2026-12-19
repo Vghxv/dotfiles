@@ -1,0 +1,11 @@
+#
+# ~/.bashrc
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+# Shared config, from the dotfiles repo
+source ~/.config/bash/bashrc
+
+# ---- This machine only. Installers append below. ----

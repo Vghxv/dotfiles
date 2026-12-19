@@ -1,0 +1,4 @@
+{{- /* `chezmoi init` runs this to write ~/.config/chezmoi/chezmoi.toml for this machine. */ -}}
+{{- $machine := promptStringOnce . "machine" "Machine name (its folder in .chezmoitemplates/machines/)" .chezmoi.hostname -}}
+[data]
+    machine = {{ $machine | quote }}

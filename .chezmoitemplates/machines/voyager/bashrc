@@ -1,0 +1,8 @@
+alias mountc="sudo mount /dev/nvme0n1p3 /mnt/c"
+alias umountc="sudo umount /mnt/c"
+alias mountd="sudo mount /dev/sda3 /mnt/d"
+alias umountd="sudo umount /mnt/d"
+
+export PATH=$PATH:/usr/local/go/bin
+export PATH=$PATH:$HOME/openshift/
+export PATH=$PATH:$HOME/terraform/

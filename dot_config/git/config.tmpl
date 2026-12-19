@@ -1,5 +1,5 @@
-# Shared git config. Git reads this before ~/.gitconfig, which keeps
-# the settings for one machine only.
+# Shared git config. Settings for one machine only come from
+# .chezmoitemplates/machines/<machine>/gitconfig, at the end.
 [init]
 	defaultBranch = main
 [user]
@@ -7,3 +7,8 @@
 	name = Vincent
 [alias]
 	graph = log --graph --oneline --all --decorate
+{{- $part := joinPath .chezmoi.sourceDir ".chezmoitemplates/machines" .machine "gitconfig" }}
+{{- if stat $part }}
+# This machine only, from .chezmoitemplates/machines/{{ .machine }}/gitconfig
+{{ includeTemplate (printf "machines/%s/gitconfig" .machine) . | trim }}
+{{- end }}
