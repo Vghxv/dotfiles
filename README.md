@@ -1,6 +1,6 @@
 # dotfiles
 
-My `~/.config` for Arch Linux and Hyprland 0.57 or newer. Hyprland reads `hypr/hyprland.lua`; there is no `hyprland.conf`.
+My `~/.config` for Arch Linux and Hyprland 0.57 or newer. Hyprland reads `hypr/hyprland.lua`.
 
 The bar, notifications, lock screen, wallpaper and light/dark switch are a separate project, [voyager](https://github.com/Vghxv/voyager).
 
@@ -13,12 +13,12 @@ The bar, notifications, lock screen, wallpaper and light/dark switch are a separ
 From the Arch repositories:
 
 ```bash
-sudo pacman -S --needed git git-lfs openssh jq lua \
+sudo pacman -S --needed git openssh jq lua \
   hyprland uwsm hyprlock hypridle hyprpolkitagent hyprshot \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland \
-  kitty thunar gvfs tumbler rofi rofimoji neovim \
-  fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-chewing fcitx5-chinese-addons \
-  pipewire-pulse wireplumber libpulse playerctl brightnessctl bluez bluez-utils blueman network-manager-applet \
+  kitty rofi rofimoji neovim eza \
+  fcitx5 fcitx5-gtk fcitx5-qt fcitx5-chewing fcitx5-chinese-addons \
+  pipewire-pulse wireplumber libpulse playerctl brightnessctl \
   tesseract tesseract-data-eng imagemagick wl-clipboard libnotify \
   adw-gtk-theme ttf-firacode-nerd ttf-jetbrains-mono-nerd papirus-icon-theme \
   noto-fonts-cjk noto-fonts-emoji
@@ -29,30 +29,29 @@ For other ways to install Neovim, see [neovim.io](https://neovim.io/).
 From the AUR, with [yay](https://github.com/Jguer/yay), which has to be installed first:
 
 ```bash
-yay -S --needed brave-bin visual-studio-code-bin rose-pine-cursor rose-pine-hyprcursor
+yay -S --needed rose-pine-cursor rose-pine-hyprcursor
 ```
+
+This list is only what the config here needs to work. Apps that a key merely opens (the browser on Super+B, the file manager on Super+E, the editor on Super+D, airpods-tui on Super+I) are yours to choose and install, and so are the programs behind the other shell aliases (`yazi`, `rclone`, `reflector`, `libinput-tools`).
 
 What the less obvious ones are for:
 
 | Package | Used by |
 |---|---|
-| `jq` | `scripts/touchpad`, the Claude Code hook |
+| `jq` | the Claude Code hook |
 | `lua` | `luac`, which the Claude Code hook uses to check `hyprland.lua` |
 | `libpulse` | `pactl`, in the microphone keys |
 | `tesseract`, `imagemagick`, `wl-clipboard`, `hyprshot` | `scripts/ocr` (Super+W) |
-| `libnotify` | `notify-send`, in `scripts/ocr` and `scripts/touchpad` |
+| `libnotify` | `notify-send`, in `scripts/ocr` |
 | `rose-pine-cursor`, `rose-pine-hyprcursor` | the cursor themes set in `uwsm/` and `hyprland.lua` |
 | `adw-gtk-theme` | the `adw-gtk3` GTK theme |
 | `papirus-icon-theme`, the Nerd Fonts | rofi and kitty |
 | `noto-fonts-cjk` | Chinese typed with fcitx5 |
 | `noto-fonts-emoji` | rofimoji (Super+F) |
 | `openssh` | `ssh-agent.socket`, which `SSH_AUTH_SOCK` in `uwsm/env` points to |
-| `git-lfs` | cloning voyager, whose images are in Git LFS |
 | `xdg-desktop-portal-gtk` | the file chooser, which the Hyprland portal doesn't have |
-| `qt5-wayland`, `qt6-wayland` | Qt apps such as `fcitx5-configtool` running natively on Wayland |
-| `gvfs`, `tumbler` | trash, removable drives and thumbnails in Thunar |
-| `bluez`, `bluez-utils`, `blueman` | Bluetooth: the `bluetooth` service, `bluetoothctl`, and a window to pair devices, which the eww bar also uses |
-| `network-manager-applet` | the eww bar's network settings |
+| `qt5-wayland`, `qt6-wayland` | Qt apps running natively on Wayland |
+| `eza` | `ls` in `bash/bashrc` |
 
 ### 2. Check out this repo into `~/.config`
 
@@ -80,9 +79,11 @@ source ~/.config/bash/bashrc
 EOF
 ```
 
-Settings for one machine only go at the end of `~/.bashrc`, which is not in the repo. Git works the same way: it reads the shared `git/config` from this repo, then `~/.gitconfig` for anything only this machine needs, like `safe.directory`. The shared config uses `eza`, `yazi`, `rclone`, `reflector` and `libinput-tools`: `sudo pacman -S --needed eza yazi rclone reflector libinput-tools`.
+Settings for one machine only go at the end of `~/.bashrc`, which is not in the repo. Git works the same way: it reads the shared `git/config` from this repo, then `~/.gitconfig` for anything only this machine needs, like `safe.directory`.
 
 ### 3. Start Hyprland through uwsm
+
+See the [UWSM page](https://wiki.hypr.land/useful-utilities/uwsm/) on the Hyprland wiki for what uwsm does.
 
 ```bash
 uwsm start hyprland.desktop
@@ -96,54 +97,12 @@ Then enable the user services, which this repo does not track:
 systemctl --user enable --now hypridle hyprpolkitagent ssh-agent.socket
 ```
 
-And Bluetooth and NetworkManager, which are system services:
-
-```bash
-sudo systemctl enable --now bluetooth NetworkManager
-```
-
 ### 4. Install voyager
 
 Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there is no bar, and the keys for the bar, the power menu and light/dark (Super+G, H and T) do nothing.
 
 ### 5. System files outside `~/.config`
 
-**Webcam.** `scripts/toggle-webcam` disconnects the camera's USB device, which needs root. Allow only that, with `sudo visudo -f /etc/sudoers.d/webcam`, replacing `<you>`:
-
-```
-<you> ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/bus/usb/drivers/usb/unbind, /usr/bin/tee /sys/bus/usb/drivers/usb/bind
-```
-
-Only machines that need it get this, through `hypr/local.lua` (see [Settings for one machine only](#settings-for-one-machine-only)). These lines turn the camera off at every login and make the webcam key toggle it:
-
-```lua
-local scripts = os.getenv("HOME") .. "/.config/scripts"
-hl.on("hyprland.start", function()
-    hl.exec_cmd(scripts .. "/toggle-webcam off")
-end)
-hl.bind("XF86WebCam", hl.dsp.exec_cmd(scripts .. "/toggle-webcam"), { locked = true, repeating = true })
-```
+**Webcam and touchpad keys.** These depend on the machine, so they are left out of the shared config. To turn them on, see [scripts/README.md](scripts/README.md). The webcam one needs a sudoers rule.
 
 **Lock screen.** `/etc/pam.d/hyprlock` comes with the `hyprlock` package. Check that it exists before you lock the screen for the first time, because hyprlock checks your password through it.
-
-**AirPods.** [airpods-tui](https://github.com/annoyedmilk/airpods-tui) (Super+I) needs a Bluetooth setting and its own services. Follow [its README](https://github.com/annoyedmilk/airpods-tui#readme).
-
-## Check after the first login
-
-| What | How to check | Where to change it |
-|---|---|---|
-| Charger detection | `systemd-ac-power; echo $?` prints 0 plugged in, 1 on battery | `hypr/hypridle.conf`, which picks its idle timeouts by it |
-| Screen scale | `hyprctl monitors`; text is a comfortable size | `hypr/local.lua`, see below. The shared config sets 1 for every monitor |
-| External monitor | `hyprctl monitors` shows the resolution and refresh rate you want | `hypr/local.lua`. The shared config uses the preferred mode of every monitor |
-| Cursor size | it looks right at your scale | `XCURSOR_SIZE` in `uwsm/env` |
-| Touchpad | `hyprctl devices -j \| jq -r '.mice[].name'` lists exactly one name with `touchpad` in it | otherwise pass the name to `scripts/touchpad` in `hypr/hyprland.lua` |
-| Webcam | `scripts/toggle-webcam on`, then `off`, then `on` again | a camera without "cam" in its USB product name can't be found again once it is off |
-| Function keys | `wev` (from `pacman -S wev`) shows `XF86WebCam` and `XF86TouchpadToggle` for the keys you expect | the binds in `hypr/hyprland.lua`, or `hypr/local.lua` for the webcam key |
-
-### Settings for one machine only
-
-`hyprland.lua` loads `hypr/local.lua` last if it exists, so anything in it overrides the shared config. Git ignores the file. For example, to make everything bigger on a high-resolution laptop screen:
-
-```lua
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1.25 })
-```

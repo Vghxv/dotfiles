@@ -182,7 +182,6 @@ hl.bind("SHIFT + XF86AudioLowerVolume", hl.dsp.exec_cmd(if_mic .. "wpctl set-vol
 hl.bind("SHIFT + XF86AudioMute", hl.dsp.exec_cmd(if_mic .. "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), le)
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 5%+"), le)
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 5%-"), le)
-hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(scripts .. "/touchpad"))
 
 -- Requires playerctl
 local l = { locked = true }
