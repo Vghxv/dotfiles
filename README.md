@@ -27,12 +27,6 @@ sudo pacman -S --needed git chezmoi openssh jq \
 
 For other ways to install Neovim, see [neovim.io](https://neovim.io/).
 
-From the AUR, with [yay](https://github.com/Jguer/yay), which has to be installed first:
-
-```bash
-yay -S --needed rose-pine-cursor rose-pine-hyprcursor
-```
-
 This list is only what the config here needs on top of voyager. Apps that a key merely opens (the browser on Super+B, the file manager on Super+E, the editor on Super+D, airpods-tui on Super+I) are yours to choose and install, and so are the programs behind the other shell aliases (`yazi`, `reflector`, `libinput-tools`).
 
 What the less obvious ones are for:
@@ -42,7 +36,6 @@ What the less obvious ones are for:
 | `jq` | `scripts/touchpad` |
 | `tesseract` (comes with `tesseract-data-eng`), `imagemagick`, `wl-clipboard`, `hyprshot` | `scripts/ocr` (Super+W) |
 | `libnotify` | `notify-send`, in `scripts/ocr` and `scripts/touchpad` |
-| `rose-pine-cursor`, `rose-pine-hyprcursor` | the cursor themes set in `uwsm/` |
 | `papirus-icon-theme`, the Nerd Fonts | rofi and kitty |
 | `noto-fonts-cjk` | Chinese typed with fcitx5 |
 | `noto-fonts-emoji` | rofimoji (Super+F) |
@@ -63,7 +56,7 @@ The machine name picks the folder in `.chezmoitemplates/machines/`. A new machin
 
 ### 4. User services and uwsm
 
-`uwsm/env` and `uwsm/env-hyprland` set the input method, cursor, `PATH` and `SSH_AUTH_SOCK` variables. uwsm reads them when Hyprland is started through it, as voyager's README describes.
+`uwsm/env` and `uwsm/env-hyprland` set the input method, cursor size, `PATH` and `SSH_AUTH_SOCK` variables. The cursor theme comes from voyager; the size here overrides its default. uwsm reads them when Hyprland is started through it, as voyager's README describes.
 
 Enable the SSH agent, which this repo does not track:
 
