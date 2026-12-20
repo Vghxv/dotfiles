@@ -13,7 +13,9 @@ end
 ------------------
 ---- MONITORS ----
 ------------------
+-- scale is set everywhere because it defaults to "auto" (voyager's catch-all sets none)
 hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1 })
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 }) -- any other monitor
 
 -------------------
 ---- AUTOSTART ----
