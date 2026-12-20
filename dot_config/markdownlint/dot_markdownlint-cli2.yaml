@@ -1,0 +1,4 @@
+# Global markdownlint-cli2 config, passed to nvim-lint and conform via --config
+# (see ~/.config/nvim/lua/plugins/markdownlint.lua). Rules: https://github.com/DavidAnson/markdownlint#rules--aliases
+config:
+  MD013: false # line length
