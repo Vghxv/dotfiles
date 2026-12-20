@@ -4,7 +4,7 @@ My dotfiles for Arch Linux and Hyprland 0.57 or newer, managed with [chezmoi](ht
 
 The bar, notifications, lock screen, wallpaper and light/dark switch are a separate project, [voyager](https://github.com/Vghxv/voyager).
 
-This repo is chezmoi's source directory. `dot_config/` becomes `~/.config/`, and `chezmoi apply` writes the files there. Paths below are relative to `~/.config`.
+Paths below are relative to `~/.config` (`dot_config/` in this repo).
 
 ## Setting up a new machine
 
@@ -52,17 +52,17 @@ What the less obvious ones are for:
 | `qt5-wayland`, `qt6-wayland` | Qt apps running natively on Wayland |
 | `eza` | `ls` in `~/.bashrc` |
 
-### 2. Install the dotfiles with chezmoi
+### 2. Install the dotfiles
 
-chezmoi replaces `~/.bashrc` too, and `chezmoi diff` shows what that drops.
+This replaces `~/.bashrc` too, so check `chezmoi diff` before applying.
 
 ```bash
-chezmoi init Vghxv   # clones github.com/Vghxv/dotfiles into ~/.local/share/chezmoi, asks for the machine name
-chezmoi diff         # what apply would change: check it for files you want to keep
+chezmoi init Vghxv   # asks for the machine name
+chezmoi diff
 chezmoi apply
 ```
 
-The machine name picks the machine's folder in `.chezmoitemplates/machines/`. A new machine works without one; see [Settings for one machine only](#settings-for-one-machine-only). To push over SSH later: `chezmoi cd`, then `git remote set-url origin git@github.com:Vghxv/dotfiles.git`.
+The machine name picks the folder in `.chezmoitemplates/machines/`. A new machine works without one; see [Settings for one machine only](#settings-for-one-machine-only). SSH remote: `git@github.com:Vghxv/dotfiles.git`.
 
 ### 3. Start Hyprland through uwsm
 
@@ -92,29 +92,26 @@ Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there i
 
 ## Changing things
 
-Edit the files in this repo, not in `~/.config`, then run `chezmoi apply`. `chezmoi edit ~/.config/kitty/kitty.conf` opens the repo's copy of a file, and `chezmoi cd` opens a shell in the repo for git.
-
-Some apps rewrite their own files: nvim's `lazy-lock.json` and fcitx5. Then `chezmoi diff` shows their changes as differences, and `chezmoi re-add` copies them back into the repo.
-
-`hyprland.lua`, `~/.bashrc`, `git/config` and `uwsm/env` are templates, which `re-add` skips. For those, always edit the repo copy: a change made to the file in `~/.config` is lost at the next `chezmoi apply`.
+- Templates, so always edit the repo copy: `hyprland.lua`, `~/.bashrc`, `git/config`, `uwsm/env`.
+- Rewritten by their apps, so pick up changes with `chezmoi re-add`: nvim's `lazy-lock.json` and fcitx5.
 
 ## Settings for one machine only
 
-Each machine can have a folder `.chezmoitemplates/machines/<name>/`, named after the machine name given to `chezmoi init`. Every file in it is optional:
+`.chezmoitemplates/machines/<name>/`, every file optional:
 
-| File | Is added to |
+| File | Appended to |
 |---|---|
-| `hyprland.lua` | the end of `hypr/hyprland.lua`: monitors and scale, the webcam and touchpad keys |
-| `bashrc` | the end of `~/.bashrc`, including the lines installers add |
-| `gitconfig` | the end of `git/config` |
+| `hyprland.lua` | `hypr/hyprland.lua`: monitors and scale, the webcam and touchpad keys |
+| `bashrc` | `~/.bashrc`, including the lines installers add |
+| `gitconfig` | `git/config` |
 
-The repo is public, so private settings, such as disk names, mount paths, accounts and `safe.directory` paths, stay out of it. Put them in these two files, which chezmoi doesn't manage. Each is read only if it exists:
+The repo is public, so private settings (disk names, mount paths, accounts, `safe.directory` paths) go in these unmanaged files, read only if they exist:
 
 | File | Read by |
 |---|---|
 | `~/.bashrc.local` | `~/.bashrc`, just before the machine's part |
 | `~/.config/git/config.local` | `git/config`, last |
 
-Values that shared files read are in `.chezmoidata/machines.toml`. So far that is only `cursor_size`, the `XCURSOR_SIZE` in `uwsm/env`, which defaults to 24.
+`.chezmoidata/machines.toml` holds per-machine values for shared files. So far only `cursor_size`: `XCURSOR_SIZE` in `uwsm/env`, default 24.
 
-Installers such as nvm, pyenv and SDKMAN append to `~/.bashrc`. When one does, `chezmoi diff` shows the new lines; move them into the machine's `bashrc`, since `chezmoi re-add` doesn't update templates. SDKMAN wants its line last, and the machine's part comes last.
+Lines that installers (nvm, pyenv, SDKMAN) append to `~/.bashrc` go in the machine's `bashrc`. SDKMAN wants its line last, and the machine's part comes last.
