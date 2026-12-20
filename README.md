@@ -1,26 +1,27 @@
 # dotfiles
 
-My dotfiles for Arch Linux and Hyprland 0.57 or newer, managed with [chezmoi](https://www.chezmoi.io/). Hyprland reads `~/.config/hypr/hyprland.lua`.
+My personal dotfiles for Arch Linux and Hyprland 0.57 or newer, managed with [chezmoi](https://www.chezmoi.io/).
 
-The bar, notifications, lock screen, wallpaper and light/dark switch are a separate project, [voyager](https://github.com/Vghxv/voyager).
+The desktop itself comes from [voyager](https://github.com/Vghxv/voyager), which is installed first: Hyprland's `hyprland.lua`, the bar, notifications, the lock and idle settings, the wallpaper and the light/dark switch. These dotfiles add the personal layer on top. voyager's `hyprland.lua` loads `hypr/user.lua` last, if it exists, and this repo manages that file.
 
 Paths below are relative to `~/.config` (`dot_config/` in this repo).
 
 ## Setting up a new machine
 
-### 1. Install packages
+### 1. Install voyager
+
+Follow [its README](https://github.com/Vghxv/voyager#readme). It installs Hyprland and the packages the desktop needs, and explains how to start it.
+
+### 2. Install packages
 
 From the Arch repositories:
 
 ```bash
 sudo pacman -S --needed git chezmoi openssh jq \
-  hyprland uwsm hyprlock hypridle hyprpolkitagent hyprshot \
-  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland \
   kitty rofi rofimoji neovim eza \
   fcitx5 fcitx5-gtk fcitx5-qt fcitx5-chewing fcitx5-chinese-addons \
-  pipewire-pulse wireplumber playerctl brightnessctl \
-  tesseract-data-eng imagemagick wl-clipboard libnotify \
-  adw-gtk-theme ttf-firacode-nerd ttf-jetbrains-mono-nerd papirus-icon-theme \
+  hyprshot tesseract-data-eng imagemagick wl-clipboard libnotify \
+  ttf-firacode-nerd ttf-jetbrains-mono-nerd papirus-icon-theme \
   noto-fonts-cjk noto-fonts-emoji
 ```
 
@@ -32,27 +33,23 @@ From the AUR, with [yay](https://github.com/Jguer/yay), which has to be installe
 yay -S --needed rose-pine-cursor rose-pine-hyprcursor
 ```
 
-This list is only what the config here needs to work. Apps that a key merely opens (the browser on Super+B, the file manager on Super+E, the editor on Super+D, airpods-tui on Super+I) are yours to choose and install, and so are the programs behind the other shell aliases (`yazi`, `reflector`, `libinput-tools`).
+This list is only what the config here needs on top of voyager. Apps that a key merely opens (the browser on Super+B, the file manager on Super+E, the editor on Super+D, airpods-tui on Super+I) are yours to choose and install, and so are the programs behind the other shell aliases (`yazi`, `reflector`, `libinput-tools`).
 
 What the less obvious ones are for:
 
 | Package | Used by |
 |---|---|
 | `jq` | `scripts/touchpad` |
-| `libpulse` (comes with `pipewire-pulse`) | `pactl`, in the microphone keys |
 | `tesseract` (comes with `tesseract-data-eng`), `imagemagick`, `wl-clipboard`, `hyprshot` | `scripts/ocr` (Super+W) |
 | `libnotify` | `notify-send`, in `scripts/ocr` and `scripts/touchpad` |
-| `rose-pine-cursor`, `rose-pine-hyprcursor` | the cursor themes set in `uwsm/` and `hyprland.lua` |
-| `adw-gtk-theme` | the `adw-gtk3` GTK theme |
+| `rose-pine-cursor`, `rose-pine-hyprcursor` | the cursor themes set in `uwsm/` |
 | `papirus-icon-theme`, the Nerd Fonts | rofi and kitty |
 | `noto-fonts-cjk` | Chinese typed with fcitx5 |
 | `noto-fonts-emoji` | rofimoji (Super+F) |
 | `openssh` | `ssh-agent.socket`, which `SSH_AUTH_SOCK` in `uwsm/env` points to |
-| `xdg-desktop-portal-gtk` | the file chooser, which the Hyprland portal doesn't have |
-| `qt5-wayland`, `qt6-wayland` | Qt apps running natively on Wayland |
 | `eza` | `ls` in `~/.bashrc` |
 
-### 2. Install the dotfiles
+### 3. Install the dotfiles
 
 This replaces `~/.bashrc` too, so check `chezmoi diff` before applying.
 
@@ -64,35 +61,24 @@ chezmoi apply
 
 The machine name picks the folder in `.chezmoitemplates/machines/`. A new machine works without one; see [Settings for one machine only](#settings-for-one-machine-only). SSH remote: `git@github.com:Vghxv/dotfiles.git`.
 
-### 3. Start Hyprland through uwsm
+### 4. User services and uwsm
 
-See the [UWSM page](https://wiki.hypr.land/useful-utilities/uwsm/) on the Hyprland wiki for what uwsm does.
+`uwsm/env` and `uwsm/env-hyprland` set the input method, cursor, `PATH` and `SSH_AUTH_SOCK` variables. uwsm reads them when Hyprland is started through it, as voyager's README describes.
 
-```bash
-uwsm start hyprland.desktop
-```
-
-Don't start plain `Hyprland`. `uwsm/env` sets the input method and cursor variables, and without `XCURSOR_SIZE` the startup block in `hyprland.lua` stops partway: no bar, no fcitx5.
-
-Then enable the user services, which this repo does not track:
+Enable the SSH agent, which this repo does not track:
 
 ```bash
-systemctl --user enable --now hypridle hyprpolkitagent ssh-agent.socket
+systemctl --user enable --now ssh-agent.socket
 ```
-
-### 4. Install voyager
-
-Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there is no bar, and the keys for the bar, the power menu and light/dark (Super+G, H and T) do nothing.
 
 ### 5. System files outside `~/.config`
 
-**Webcam and touchpad keys.** These depend on the machine, so they are left out of the shared config. To turn them on, see [scripts/README.md](dot_config/scripts/README.md). The webcam one needs a sudoers rule.
-
-**Lock screen.** `/etc/pam.d/hyprlock` comes with the `hyprlock` package. Check that it exists before you lock the screen for the first time, because hyprlock checks your password through it.
+**Webcam and touchpad keys.** These depend on the machine, so they are left out of the shared `user.lua`. To turn them on, see [scripts/README.md](dot_config/scripts/README.md). The webcam one needs a sudoers rule.
 
 ## Changing things
 
-- Templates, so always edit the repo copy: `hyprland.lua`, `~/.bashrc`, `git/config`, `uwsm/env`.
+- Templates, so always edit the repo copy: `hypr/user.lua`, `~/.bashrc`, `git/config`, `uwsm/env`.
+- `hypr/user.lua` runs after voyager's config, so its settings win. Binding a key twice runs both binds, so to change a key voyager binds, call `hl.unbind` with voyager's exact key string (`"SUPER + Q"`) before `hl.bind`.
 - Rewritten by their apps, so pick up changes with `chezmoi re-add`: nvim's `lazy-lock.json` and fcitx5.
 
 ## Settings for one machine only
@@ -101,7 +87,7 @@ Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there i
 
 | File | Appended to |
 |---|---|
-| `hyprland.lua` | `hypr/hyprland.lua`: monitors and scale, the webcam and touchpad keys |
+| `user.lua` | `hypr/user.lua`: monitors and scale, the webcam and touchpad keys |
 | `bashrc` | `~/.bashrc`, including the lines installers add |
 | `gitconfig` | `git/config` |
 

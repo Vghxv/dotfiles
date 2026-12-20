@@ -1,0 +1,68 @@
+-- chezmoi:template:left-delimiter="--[[{{" right-delimiter="}}]]"
+-- Personal layer on top of voyager. voyager owns ~/.config/hypr/hyprland.lua and
+-- loads this file last, if it exists, so anything set here wins.
+-- Binding a key twice runs both binds. To change a key voyager already binds,
+-- remove its bind first with the exact same string: hl.unbind("SUPER + Q").
+
+local home = os.getenv("HOME")
+local scripts = home .. "/.config/scripts"
+local function key(k)
+    return "SUPER + " .. k
+end
+
+------------------
+---- MONITORS ----
+------------------
+-- scale is set everywhere because it defaults to "auto" (voyager's catch-all sets none)
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1 })
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 }) -- any other monitor
+
+-------------------
+---- AUTOSTART ----
+-------------------
+hl.on("hyprland.start", function()
+    hl.exec_cmd("fcitx5 -d")
+end)
+
+------------------------------
+---- INPUT, LOOK AND FEEL ----
+------------------------------
+hl.config({
+    input = {
+        kb_options = "caps:escape",
+        touchpad = { natural_scroll = true },
+    },
+    decoration = {
+        shadow = { enabled = false }, -- save power
+        blur = { enabled = false }, -- save power
+    },
+})
+
+---------------------
+---- KEYBINDINGS ----
+---------------------
+hl.bind(key("E"), hl.dsp.exec_cmd("thunar"))
+hl.bind(key("B"), hl.dsp.exec_cmd("brave --password-store=basic"))
+hl.bind(key("D"), hl.dsp.exec_cmd("code"))
+hl.bind(key("F"), hl.dsp.exec_cmd("rofimoji --selector rofi --action copy"))
+hl.bind(key("W"), hl.dsp.exec_cmd(scripts .. "/ocr"))
+hl.bind(key("I"), hl.dsp.exec_cmd("kitty --class org.omarchy.airpods-tui -e airpods-tui"))
+
+-- AirPods TUI: floating, centered popup
+hl.window_rule({
+    name = "airpods-tui",
+    match = { class = "org.omarchy.airpods-tui" },
+    float = true,
+    center = true,
+    size = { 615, 486 },
+})
+
+---------------------------
+---- THIS MACHINE ONLY ----
+---------------------------
+-- chezmoi adds .chezmoitemplates/machines/<machine>/user.lua here. Keep this last.
+-- In the repo copy, chezmoi's template tags are written as Lua comments (the first line
+-- sets that up), so the file stays valid Lua.
+--[[{{- if stat (joinPath .chezmoi.sourceDir ".chezmoitemplates/machines" .machine "user.lua") }}]]
+--[[{{ includeTemplate (printf "machines/%s/user.lua" .machine) . | trim }}]]
+--[[{{- end }}]]
