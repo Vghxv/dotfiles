@@ -98,6 +98,6 @@ The repo is public, so private settings (disk names, mount paths, accounts, `saf
 | `~/.bashrc.local` | `~/.bashrc`, just before the machine's part |
 | `~/.config/git/config.local` | `git/config`, last |
 
-`.chezmoidata/machines.toml` holds per-machine values for shared files. So far only `cursor_size`: `XCURSOR_SIZE` in `uwsm/env`, default 24.
+`.chezmoidata/machines.toml` holds per-machine values for shared files. So far only `cursor_size`: `XCURSOR_SIZE` in `uwsm/env`, default 36.
 
 Lines that installers (nvm, pyenv, SDKMAN) append to `~/.bashrc` go in the machine's `bashrc`. SDKMAN wants its line last, and the machine's part comes last.
