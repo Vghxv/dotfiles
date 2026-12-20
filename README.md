@@ -13,7 +13,7 @@ This repo is chezmoi's source directory. `dot_config/` becomes `~/.config/`, and
 From the Arch repositories:
 
 ```bash
-sudo pacman -S --needed git chezmoi openssh jq lua \
+sudo pacman -S --needed git chezmoi openssh jq \
   hyprland uwsm hyprlock hypridle hyprpolkitagent hyprshot \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland \
   kitty rofi rofimoji neovim eza \
@@ -38,11 +38,10 @@ What the less obvious ones are for:
 
 | Package | Used by |
 |---|---|
-| `jq` | the Claude Code hook |
-| `lua` | `luac`, which the Claude Code hook uses to check `hyprland.lua` |
+| `jq` | `scripts/touchpad` |
 | `libpulse` | `pactl`, in the microphone keys |
 | `tesseract`, `imagemagick`, `wl-clipboard`, `hyprshot` | `scripts/ocr` (Super+W) |
-| `libnotify` | `notify-send`, in `scripts/ocr` |
+| `libnotify` | `notify-send`, in `scripts/ocr` and `scripts/touchpad` |
 | `rose-pine-cursor`, `rose-pine-hyprcursor` | the cursor themes set in `uwsm/` and `hyprland.lua` |
 | `adw-gtk-theme` | the `adw-gtk3` GTK theme |
 | `papirus-icon-theme`, the Nerd Fonts | rofi and kitty |
@@ -95,7 +94,7 @@ Follow [its README](https://github.com/Vghxv/voyager#readme). Without it there i
 
 Edit the files in this repo, not in `~/.config`, then run `chezmoi apply`. `chezmoi edit ~/.config/kitty/kitty.conf` opens the repo's copy of a file, and `chezmoi cd` opens a shell in the repo for git.
 
-Some apps rewrite their own files: nvim's `lazy-lock.json`, fcitx5 and VS Code. Then `chezmoi diff` shows their changes as differences, and `chezmoi re-add` copies them back into the repo.
+Some apps rewrite their own files: nvim's `lazy-lock.json` and fcitx5. Then `chezmoi diff` shows their changes as differences, and `chezmoi re-add` copies them back into the repo.
 
 `hyprland.lua`, `~/.bashrc`, `git/config` and `uwsm/env` are templates, which `re-add` skips. For those, always edit the repo copy: a change made to the file in `~/.config` is lost at the next `chezmoi apply`.
 
