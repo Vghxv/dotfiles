@@ -1,7 +1,3 @@
 # In the repo, not installed into ~
 README.md
 stylua.toml
-
-# Not managed, even if added by mistake
-.config/Code/User/settings.json
-.config/nvim/lua/plugins/example.lua
