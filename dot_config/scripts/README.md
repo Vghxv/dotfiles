@@ -1,10 +1,10 @@
 # scripts
 
-Small scripts that keys in `hypr/hyprland.lua` run. `ocr` is on for every machine. `toggle-webcam` and `touchpad` depend on the hardware, so a machine turns them on in its own part of `hyprland.lua`: `.chezmoitemplates/machines/<name>/hyprland.lua` in the repo, which chezmoi adds to the end of `hypr/hyprland.lua`. `scripts`, the path to this folder, is already defined there.
+Small scripts that keys in `hypr/user.lua` run. `ocr` is on for every machine. `toggle-webcam` and `touchpad` depend on the hardware, so a machine turns them on in its own part of `user.lua`: `.chezmoitemplates/machines/<name>/user.lua` in the repo, which chezmoi adds to the end of `hypr/user.lua`. `scripts`, the path to this folder, is already defined there.
 
 ## ocr
 
-Select an area of the screen and its text is copied to the clipboard. Bound to Super+W in `hyprland.lua`.
+Select an area of the screen and its text is copied to the clipboard. Bound to Super+W in `user.lua`.
 
 It takes a screenshot with `hyprshot`, enlarges it with ImageMagick, reads the text with `tesseract` (English) and copies it with `wl-copy`. The packages are in the main [README](../README.md).
 
@@ -22,7 +22,7 @@ Unbinding needs root, so allow only that, with `sudo visudo -f /etc/sudoers.d/we
 <you> ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/bus/usb/drivers/usb/unbind, /usr/bin/tee /sys/bus/usb/drivers/usb/bind
 ```
 
-Then add this to the machine's `hyprland.lua`. It turns the camera off at every login and makes the webcam key toggle it:
+Then add this to the machine's `user.lua`. It turns the camera off at every login and makes the webcam key toggle it:
 
 ```lua
 hl.on("hyprland.start", function()
@@ -41,7 +41,7 @@ touchpad [device name]
 
 Turns the touchpad on or off, with a notification. Without a name, it uses the one device in `hyprctl devices` with "touchpad" in its name. It exits 1 and changes nothing if there is none, or more than one. It needs `jq` and `libnotify`.
 
-To turn it on, add this to the machine's `hyprland.lua`:
+To turn it on, add this to the machine's `user.lua`:
 
 ```lua
 hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(scripts .. "/touchpad"))
