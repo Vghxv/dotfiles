@@ -1,6 +1,3 @@
 # Settings per machine, read by templates as .machines.<name>.<key>.
 # The machine name comes from `chezmoi init` (see .chezmoi.toml.tmpl).
 # A machine missing here gets the defaults written in each template.
-
-[machines.voyager]
-cursor_size = 36
