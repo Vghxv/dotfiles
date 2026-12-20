@@ -18,8 +18,8 @@ sudo pacman -S --needed git chezmoi openssh jq \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland \
   kitty rofi rofimoji neovim eza \
   fcitx5 fcitx5-gtk fcitx5-qt fcitx5-chewing fcitx5-chinese-addons \
-  pipewire-pulse wireplumber libpulse playerctl brightnessctl \
-  tesseract tesseract-data-eng imagemagick wl-clipboard libnotify \
+  pipewire-pulse wireplumber playerctl brightnessctl \
+  tesseract-data-eng imagemagick wl-clipboard libnotify \
   adw-gtk-theme ttf-firacode-nerd ttf-jetbrains-mono-nerd papirus-icon-theme \
   noto-fonts-cjk noto-fonts-emoji
 ```
@@ -39,8 +39,8 @@ What the less obvious ones are for:
 | Package | Used by |
 |---|---|
 | `jq` | `scripts/touchpad` |
-| `libpulse` | `pactl`, in the microphone keys |
-| `tesseract`, `imagemagick`, `wl-clipboard`, `hyprshot` | `scripts/ocr` (Super+W) |
+| `libpulse` (comes with `pipewire-pulse`) | `pactl`, in the microphone keys |
+| `tesseract` (comes with `tesseract-data-eng`), `imagemagick`, `wl-clipboard`, `hyprshot` | `scripts/ocr` (Super+W) |
 | `libnotify` | `notify-send`, in `scripts/ocr` and `scripts/touchpad` |
 | `rose-pine-cursor`, `rose-pine-hyprcursor` | the cursor themes set in `uwsm/` and `hyprland.lua` |
 | `adw-gtk-theme` | the `adw-gtk3` GTK theme |
