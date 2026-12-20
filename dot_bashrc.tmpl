@@ -26,6 +26,11 @@ export EDITOR=nvim
 export PATH=$PATH:$HOME/go/bin
 export PATH=$PATH:$HOME/.local/bin/
 
+if [[ -r /usr/share/nvm/init-nvm.sh ]]; then
+  export PATH=$PATH:/usr/share/nvm/
+  source /usr/share/nvm/init-nvm.sh
+fi
+
 PS1='\[\e[1;36m\]\u@\h \[\e[1;32m\]\w\[\e[0m\] ✘ '
 
 # PS1='[\u@\h \W]\$ '
