@@ -38,6 +38,16 @@ hl.config({
     },
 })
 
+-- Window borders: cyan to yellow, bronze when inactive. Replaces voyager's function,
+-- which voyager-theme calls on every light/dark switch, so both modes keep these.
+function voyager_borders()
+    hl.config({ general = { col = {
+        active_border = { colors = { "rgba(00FFFFee)", "rgba(FFFF00ee)" }, angle = 225 },
+        inactive_border = "rgba(A16D28aa)",
+    } } })
+end
+voyager_borders()
+
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
