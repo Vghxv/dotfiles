@@ -1,3 +1,6 @@
 # In the repo, not installed into ~
 README.md
 stylua.toml
+
+.config/BraveSoftware
+.config/BraveSoftware/**
