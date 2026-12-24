@@ -68,6 +68,15 @@ systemctl --user enable --now ssh-agent.socket
 
 **Webcam and touchpad keys.** These depend on the machine, so they are left out of the shared `user.lua`. To turn them on, see [scripts/README.md](dot_config/scripts/README.md). The webcam one needs a sudoers rule.
 
+**Autologin.** Only do this with full-disk encryption: the LUKS passphrase at boot is then the only password.
+
+```bash
+sudo mkdir -p /etc/sddm.conf.d
+printf '[Autologin]\nUser=%s\nSession=hyprland-uwsm\n' "$USER" | sudo tee /etc/sddm.conf.d/autologin.conf
+```
+
+Logging out still shows the SDDM login screen. No keyring is set up; Brave uses `--password-store=basic` instead.
+
 ## Changing things
 
 - Templates, so always edit the repo copy: `hypr/user.lua`, `~/.bashrc`, `git/config`, `uwsm/env`.
