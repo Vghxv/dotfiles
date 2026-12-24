@@ -4,3 +4,6 @@ stylua.toml
 
 .config/BraveSoftware
 .config/BraveSoftware/**
+
+# lazy.nvim rewrites this on every update
+.config/nvim/lazy-lock.json
