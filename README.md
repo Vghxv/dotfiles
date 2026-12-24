@@ -72,7 +72,7 @@ systemctl --user enable --now ssh-agent.socket
 
 - Templates, so always edit the repo copy: `hypr/user.lua`, `~/.bashrc`, `git/config`, `uwsm/env`.
 - `hypr/user.lua` runs after voyager's config, so its settings win. Binding a key twice runs both binds, so to change a key voyager binds, call `hl.unbind` with voyager's exact key string (`"SUPER + Q"`) before `hl.bind`.
-- Rewritten by their apps, so pick up changes with `chezmoi re-add`: nvim's `lazy-lock.json` and fcitx5.
+- Rewritten by its app, so pick up changes with `chezmoi re-add`: fcitx5.
 
 ## Settings for one machine only
 
