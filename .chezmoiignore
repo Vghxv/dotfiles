@@ -7,3 +7,6 @@ stylua.toml
 
 # lazy.nvim rewrites this on every update
 .config/nvim/lazy-lock.json
+
+# LazyVim rewrites this itself (:LazyExtras, news marker)
+.config/nvim/lazyvim.json
