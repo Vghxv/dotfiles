@@ -60,6 +60,113 @@ hl.bind(key("W"), hl.dsp.exec_cmd(scripts .. "/ocr"))
 hl.bind(key("I"), hl.dsp.exec_cmd("kitty --class org.omarchy.airpods-tui -e airpods-tui"))
 hl.bind(key("P"), hl.dsp.exec_cmd(home .. "/.local/bin/cat-cursor-hyprland")) -- Cat Cursor's controls
 
+-- SUPER + middle drag: drop one window on another, on any monitor, and they swap places.
+-- A dragged window leaves its tile, so an invisible placeholder window keeps the tile free
+-- until the drop. Between drags it waits on a hidden special workspace.
+local holder_class = "swap-placeholder"
+local function start_holder()
+    hl.exec_cmd("kitty --class " .. holder_class .. " -o background_opacity=0 -o cursor_blink_interval=0"
+        .. " sh -c 'printf \"\\033[?25l\"; exec sleep infinity'")
+end
+hl.on("hyprland.start", start_holder)
+hl.window_rule({
+    name = "swap-placeholder",
+    match = { class = "^" .. holder_class .. "$" },
+    workspace = "special:swap silent",
+    float = true,
+    no_focus = true,
+    no_initial_focus = true,
+    no_anim = true,
+    no_blur = true,
+    no_shadow = true,
+})
+
+local function find_holder()
+    for _, w in ipairs(hl.get_windows()) do
+        if w.class == holder_class then return "address:" .. w.address end
+    end
+end
+
+-- the window under the cursor, apart from the placeholder and the dragged window
+local function window_at_cursor(dragged)
+    local p = hl.get_cursor_pos()
+    if not p then return nil end
+    -- where windows overlap, take the one on top: special workspace, floating, last focused
+    local function above(a, b)
+        if a.workspace.special ~= b.workspace.special then return a.workspace.special end
+        if a.floating ~= b.floating then return a.floating end
+        return a.focus_history_id < b.focus_history_id
+    end
+    local top
+    for _, w in ipairs(hl.get_windows()) do
+        if w.visible and not w.hidden and w.workspace
+            and w.class ~= holder_class and "address:" .. w.address ~= dragged
+            and p.x >= w.at.x and p.x < w.at.x + w.size.x
+            and p.y >= w.at.y and p.y < w.at.y + w.size.y
+            and (not top or above(w, top)) then
+            top = w
+        end
+    end
+    if top then return "address:" .. top.address, top end
+end
+
+local win = hl.dsp.window
+local function swap(a, b) hl.dispatch(win.swap({ window = a, target = b })) end
+local function place(w, x, y, width, height)
+    hl.dispatch(win.resize({ x = math.floor(width), y = math.floor(height), window = w }))
+    hl.dispatch(win.move({ x = math.floor(x), y = math.floor(y), window = w }))
+end
+local drag -- the dragged window (from), the placeholder in its place (holder), and where that was
+
+local function drop(to)
+    local d, from, holder = drag, drag.from, drag.holder
+    drag = nil
+    local w = hl.get_window(from)
+    if w and w.floating and hl.get_window(holder) then -- not if it closed or joined a group
+        local target = to and hl.get_window(to)
+        if target and (d.floating or target.floating) then
+            swap(from, to)
+            swap(to, holder)
+        else
+            swap(from, holder) -- back to where it was
+            if target then swap(from, to) end
+        end
+        -- a floating spot is a position, which swapping between monitors does not keep
+        if d.floating then place(to or from, d.x, d.y, d.width, d.height) end
+        -- toggling pseudo twice re-tiles a window: one that just stopped floating sits a pixel off
+        for _, address in ipairs({ from, to }) do
+            if not hl.get_window(address).floating then
+                hl.dispatch(win.pseudo({ window = address }))
+                hl.dispatch(win.pseudo({ window = address }))
+            end
+        end
+        hl.dispatch(hl.dsp.focus({ window = from }))
+    end
+    if hl.get_window(holder) then
+        hl.dispatch(win.float({ action = "enable", window = holder }))
+        hl.dispatch(win.move({ workspace = "special:swap", follow = false, window = holder }))
+    end
+end
+
+-- Starting a drag makes Hyprland call this again when the button is released
+hl.bind(key("mouse:274"), function()
+    if drag then return drop(window_at_cursor(drag.from)) end
+    local from, w = window_at_cursor()
+    if not from or (w.fullscreen or 0) ~= 0 then return end
+    local holder = find_holder()
+    if not holder then return start_holder() end -- it was closed: ready for the next drag
+    local p = hl.get_cursor_pos()
+    local x, y, width, height = w.at.x, w.at.y, w.size.x, w.size.y
+    drag = { from = from, holder = holder, floating = w.floating, x = x, y = y, width = width, height = height }
+    hl.dispatch(win.move({ workspace = w.workspace, follow = false, window = holder }))
+    swap(from, holder)
+    -- shrink it around the grabbed point, like SUPER + left drag does
+    local s = 0.85
+    place(from, p.x - (p.x - x) * s, p.y - (p.y - y) * s, width * s, height * s)
+    hl.dispatch(hl.dsp.cursor.move({ x = p.x, y = p.y })) -- swapping moves the cursor
+    hl.dispatch(win.drag())
+end)
+
 -- AirPods TUI: floating, centered popup
 hl.window_rule({
     name = "airpods-tui",
